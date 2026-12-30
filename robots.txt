@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /assets/cervical-mri.png
+
+Sitemap: https://valoria.github.io/sitemap.xml
