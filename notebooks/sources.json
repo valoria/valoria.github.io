@@ -1,0 +1,57 @@
+{
+  "brca_tcga_pan_can_atlas_2018.log2CNA.json": {
+    "url": "https://www.cbioportal.org/api/molecular-profiles/brca_tcga_pan_can_atlas_2018_log2CNA/molecular-data?entrezGeneId=2064&sampleListId=brca_tcga_pan_can_atlas_2018_log2CNA&projection=DETAILED",
+    "bytes": 458144,
+    "sha256": "a65d1219f293bc2c3ca2695bf57b2670d7685648965c605d6a630433c69a6b98"
+  },
+  "brca_tcga_pan_can_atlas_2018.gistic.json": {
+    "url": "https://www.cbioportal.org/api/molecular-profiles/brca_tcga_pan_can_atlas_2018_gistic/molecular-data?entrezGeneId=2064&sampleListId=brca_tcga_pan_can_atlas_2018_cna&projection=DETAILED",
+    "bytes": 452872,
+    "sha256": "756c50012b70fa09d95d69b97c94758001924401ad46cd807d5f0336b98c76a3"
+  },
+  "brca_tcga_pan_can_atlas_2018.rna_seq_v2_mrna.json": {
+    "url": "https://www.cbioportal.org/api/molecular-profiles/brca_tcga_pan_can_atlas_2018_rna_seq_v2_mrna/molecular-data?entrezGeneId=2064&sampleListId=brca_tcga_pan_can_atlas_2018_rna_seq_v2_mrna&projection=DETAILED",
+    "bytes": 473748,
+    "sha256": "5483960ec1780f57b4ecdfb3887316677397db694e5a7dae539002614be58f71"
+  },
+  "brca_tcga_pan_can_atlas_2018.rppa.json": {
+    "url": "https://www.cbioportal.org/api/molecular-profiles/brca_tcga_pan_can_atlas_2018_rppa/molecular-data?entrezGeneId=2064&sampleListId=brca_tcga_pan_can_atlas_2018_rppa&projection=DETAILED",
+    "bytes": 373198,
+    "sha256": "7e3964ff3acc2617230347759344557a7698b154f8c1cc5817febaad32d3a399"
+  },
+  "brca_tcga_pan_can_atlas_2018.protein_quantification.json": {
+    "url": "https://www.cbioportal.org/api/molecular-profiles/brca_tcga_pan_can_atlas_2018_protein_quantification/molecular-data?entrezGeneId=2064&sampleListId=brca_tcga_pan_can_atlas_2018_protein_quantification&projection=DETAILED",
+    "bytes": 46698,
+    "sha256": "aa15c395ee37ad8ddcc08bbf2ec5acee7d03467ce31542646f05eeb6abe28072"
+  },
+  "brca_tcga_pan_can_atlas_2018.mutations.json": {
+    "url": "https://www.cbioportal.org/api/molecular-profiles/brca_tcga_pan_can_atlas_2018_mutations/mutations?entrezGeneId=7157&sampleListId=brca_tcga_pan_can_atlas_2018_sequenced&projection=DETAILED",
+    "bytes": 301516,
+    "sha256": "ca38b4dabd71690b89e5443d8492e2075f158d1af7ebde3d04b89a56b2987725"
+  },
+  "brca_metabric.mutations.json": {
+    "url": "https://www.cbioportal.org/api/molecular-profiles/brca_metabric_mutations/mutations?entrezGeneId=7157&sampleListId=brca_metabric_sequenced&projection=DETAILED",
+    "bytes": 609713,
+    "sha256": "3c8b74bea65c8b259c664aec24e32e1584d460b2afcc445d6d406a138aa6327a"
+  },
+  "1TUP.pdb": {
+    "url": "https://files.rcsb.org/download/1TUP.pdb",
+    "bytes": 530469,
+    "sha256": "e4fe9eaa33d05b46e627444ab152f1b21ed9e983ba25b5e64ca593ac3878f634"
+  },
+  "2AC0.pdb": {
+    "url": "https://files.rcsb.org/download/2AC0.pdb",
+    "bytes": 724464,
+    "sha256": "6a9542828bc8abecacce2e44c83b99fe7e3516b4e03cad916c78ff4704d48754"
+  },
+  "kang_2018.h5ad": {
+    "url": "https://exampledata.scverse.org/pertpy/kang_2018.h5ad",
+    "bytes": 38356412,
+    "sha256": "e6a5adac64dcdeb36eaba27db49b63e0c64bb0ed4a64c6705971506b41c39830"
+  },
+  "sup.zip": {
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature18003/MediaObjects/41586_2016_BFnature18003_MOESM111_ESM.zip",
+    "bytes": 138716400,
+    "sha256": "6dc93f9e1b5c6a0c7211ec2df06eb038ff0c44f75a587d2b0ababeaac360eebf"
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting calcium-binding sites | Valoria (Zhimin) Zhou</title>
+  <meta name="description" content="A comparison of the calcium-binding sites FEATURE predicted from the 1GGZ crystal structure and an ESMFold model. Stanford BMDS 214 coursework by Valoria Zhou.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="./assets/fonts/dm-sans.woff">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="./assets/fonts/fraunces.woff">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('vz-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <script src="./navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="identity" href="./#overview" aria-label="Valoria (Zhimin) Zhou, overview"><img src="./assets/mark.svg" width="36" height="36" alt="">Valoria (Zhimin) Zhou</a>
+      <nav id="navigation" aria-label="Portfolio">
+        <a href="./#overview">Overview</a>
+        <a href="./#projects" aria-current="location">Projects</a>
+        <a href="./#background">Background</a>
+        <a href="./my-story.html">My story</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-button theme" type="button" aria-label="Use dark theme" title="Use dark theme">
+          <svg class="icon"><use href="#moon"/></svg>
+        </button>
+        <button class="icon-button menu" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">
+          <svg class="icon"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap structure-project" id="main">
+    <article aria-labelledby="structure-title">
+      <div class="structure-copy">
+        <p class="eyebrow">Stanford · BMDS 214</p>
+        <h1 id="structure-title">Predicting <em>calcium-binding</em> sites</h1>
+        <p>I wanted to know whether a model of a protein would lead me to the same calcium-binding sites as its measured structure.</p>
+        <h2>What I compared</h2>
+        <p>I used FEATURE to predict calcium-binding sites in two structures of the same protein. One was the <a href="https://www.rcsb.org/structure/1GGZ" target="_blank" rel="noopener noreferrer">1GGZ crystal structure<span class="sr-only"> (opens in a new tab)</span></a> from the Protein Data Bank. The other was a model from ESMFold. I overlaid the two in PyMOL.</p>
+        <h2>What I found</h2>
+        <p>For the crystal structure, each of the four known calcium sites was within 2 Å of at least one of the ten highest-ranked predictions. When I used the ESMFold model, the two sets of predictions overlapped only in part.</p>
+      </div>
+      <figure>
+        <a class="structure-image" href="./assets/bmds-214-protein.webp" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/bmds-214-protein.webp" width="1424" height="1200" alt="The green ESMFold model and pink crystal structure overlap in the center and diverge toward the ends. Orange spheres mark calcium ions.">
+          <span>View full size ↗<span class="sr-only"> (opens in a new tab)</span></span>
+        </a>
+        <figcaption>
+          <span class="model-key">ESMFold model</span>
+          <span class="crystal-key">Crystal structure</span>
+          <span class="ion-key">Calcium ions</span>
+        </figcaption>
+      </figure>
+      <a class="return-course" href="./#bmds214"><span aria-hidden="true">←</span> All BMDS 214 projects</a>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a href="./#overview" class="identity"><img src="./assets/mark.svg" width="30" height="30" alt="">Valoria (Zhimin) Zhou</a>
+      <a href="#main" class="top-link">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Federer vs. Djokovic · Stroke patterns | Valoria (Zhimin) Zhou</title>
+<meta name="description" content="Compare forehands, backhands, serves and volleys in the 2019 Wimbledon final using pose estimates and shot timing.">
+<link rel="icon" href="../assets/mark.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("vz-theme")||"light"}catch{}</script>
+<style>
+@font-face{font-family:DM;src:url(../assets/fonts/dm-sans.woff);font-display:swap}
+@font-face{font-family:DM;src:url(../assets/fonts/dm-sans-bold.woff);font-weight:bold;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../assets/fonts/fraunces.woff);font-display:swap}
+@font-face{font-family:Mono;src:url(../assets/fonts/dm-mono.woff);font-display:swap}
+:root{--ink:#112c39;--muted:#4c6370;--green:#007568;--purple:#6849aa;--line:#d7e4e4;--bg:#f5f9f9;--paper:#fff;--wash:#ebf6f2;--grid:#e5eded;--solid:#006f65;color-scheme:light}
+:root[data-theme=dark]{--ink:#e1f3f7;--muted:#acc5cf;--green:#60dec3;--purple:#c3adff;--line:#324954;--bg:#0d1b22;--paper:#13262e;--wash:#1d3538;--grid:#263d45;--solid:#046f64;color-scheme:dark}
+*{box-sizing:border-box}body{font:16px/1.5 DM,system-ui,sans-serif;color:var(--ink);background:var(--bg);margin:0;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}main,nav{width:min(1140px,92%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+nav,.brand,.intro,.actions,.switch,.fields,.mini,.legend,.delta,.adjust,.group{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,.intro,.fields,.delta,.adjust,.group{justify-content:space-between}
+nav{min-height:68px}
+.brand{font-weight:bold;letter-spacing:-.035em;font-size:18px;color:var(--ink);text-decoration:none;gap:9px}
+.brand img{width:30px}
+a{color:var(--green);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+h1,h2,p,h3{margin:0}h2{font-size:1.3rem;letter-spacing:-.035em;line-height:1.3}h3{letter-spacing:-.02em}
+.intro{padding:30px 0 24px;align-items:end;gap:20px}
+.tag{font:13px/1.6 Mono,monospace;text-transform:uppercase;letter-spacing:.075em;color:var(--green)}
+.tag:before{content:"";display:inline-block;vertical-align:middle;width:30px;height:2px;margin-right:12px;background:var(--green)}
+h1{font:400 clamp(35px,4.5vw,57px)/1.2 Fraunces,Georgia,serif;letter-spacing:-.052em;margin:6px 0}
+h1 span,.fed{color:var(--green)}.djo{color:var(--purple)}
+.sub{color:var(--muted);max-width:680px;text-wrap:pretty}
+button,select,.action{font:inherit;color:var(--ink);font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 48%,var(--muted) 50% 66%,transparent 68%),linear-gradient(135deg,transparent 32%,var(--muted) 34% 50%,transparent 52%);background-position:right 16px center,right 11px center;background-size:6px 6px;background-repeat:no-repeat}
+button:hover,select:hover,.action:hover{border-color:var(--green);color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.actions{gap:9px;padding-bottom:3px}.action.primary,.switch button[aria-pressed=true]{background:var(--solid);color:white;border-color:transparent}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 15px #122e3805;overflow:hidden}
+.fields{padding:16px 24px;gap:14px;border-bottom:1px solid var(--line)}
+.switch{gap:7px}.switch button{border-radius:24px;min-width:95px;font-weight:bold}
+.mini{font-size:14px;color:var(--muted)}.mini label{display:flex;gap:5px;align-items:center;cursor:pointer}.mini input{width:17px;height:17px;accent-color:var(--green)}
+.case{background:var(--wash);padding:20px 26px;line-height:1.5}.case p{color:var(--text,var(--ink));margin-top:5px;max-width:970px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 335px}
+.figure{padding:22px 26px 18px;min-width:0}
+.legend{margin-top:10px;gap:18px;font-weight:bold;font-size:15px}
+.fed:before,.djo:before{content:"";background:currentColor;width:10px;height:10px;display:inline-block;margin-right:7px;border-radius:50%}
+.djo:before{border-radius:1px}
+.hint{font-size:.89rem;color:var(--muted);margin:5px 0 0}
+#plot{width:100%;height:246px;display:block;cursor:crosshair;touch-action:pan-y;margin:8px 0}
+#plot text{fill:var(--muted);font:13px DM,system-ui,sans-serif}
+.adjust{flex-wrap:nowrap;color:var(--muted);font:13px Mono,monospace}
+input[type=range]{accent-color:var(--green);flex:1;min-width:0;cursor:pointer}
+aside{padding:24px;background:var(--bg);border-left:1px solid var(--line)}
+#phase{font:400 28px/1.3 Fraunces,Georgia,serif;letter-spacing:-.045em}
+.player{margin-top:16px}.player strong{display:block;font-size:1.7rem;line-height:1.3;letter-spacing:-.04em}
+.player p:last-child,.delta{font-size:14px;color:var(--muted)}
+aside hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.delta{gap:5px;margin-top:7px}.delta b{color:var(--ink)}
+#timing{padding:22px 26px 26px;border-bottom:1px solid var(--line)}
+#timing .group{display:grid;grid-template-columns:180px 1fr 65px;margin-top:12px}
+.track{height:15px;background:var(--grid);border-radius:4px;overflow:hidden}.track div{height:100%;background:var(--green)}#timing .group:last-child .track div{background:var(--purple)}
+.notes{padding:20px 26px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}.notes b{color:var(--ink)}
+footer{padding:24px 0 42px;color:var(--muted);font-size:14px;max-width:1040px}footer p{margin:7px 0}
+@media(max-width:960px){.board{grid-template-columns:minmax(0,1fr) 286px}.figure,aside,.fields{padding:18px}.intro{padding:24px 0 18px}}
+@media(max-width:760px){.board{display:block}aside{border-left:0;border-top:1px solid var(--line)}.switch{display:grid;width:100%;grid-template-columns:repeat(2,1fr)}.players{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{gap:8px;width:100%}.mini select{flex:1;max-width:100%;min-width:0}.brand{font-size:16px}.brand img{width:24px}nav{min-height:60px;gap:6px}nav>a:last-child{font-size:14px}.tag{font-size:11px;letter-spacing:.03em}.tag:before{width:16px;margin-right:6px}.intro{gap:12px}.figure,.case,.notes,.fields,#timing{padding:16px}#plot{height:224px}.actions{gap:7px}.action{padding:8px 10px}#timing .group{grid-template-columns:1fr auto;gap:4px}.track{grid-row:2;grid-column:1/-1}.legend{font-size:14px;gap:12px}h2{font-size:1.19rem}.player p{font-size:14px}#phase{font-size:1.5rem}.adjust{gap:5px}}
+@media(max-width:410px){.tag:before,.brand img{display:none}.mini select{flex-basis:100%}.mini label{padding-top:5px}.brand{font-size:15px}.player p:last-child{font-size:13px}.action{font-size:14px;padding:8px}.players{grid-template-columns:1fr}.player{margin-top:12px}}
+</style><link rel="stylesheet" href="./poses.css"><link rel="stylesheet" href="./replay.css"></head>
+<body><header><nav><a class="brand" href="../#projects"><img src="../assets/mark.svg" alt="">Valoria (Zhimin) Zhou</a><a href="../#tennis">View notebook</a></nav></header>
+<main><section class="intro"><div>
+<p class="tag">Stroke analysis · Wimbledon 2019 final</p>
+<h1>Federer <span>vs.</span> Djokovic</h1>
+<p class="sub">Watch 11 moments from Wimbledon’s broadcast. Use the ball guide to step through each shot, then compare both players at the same stage of the stroke.</p>
+</div><div class="actions"><a class="action" href="./Tennis_Stroke_Patterns.ipynb" download>Download notebook</a><a class="action primary" href="./Tennis-Stroke-Patterns.zip" download>Project files (.zip)</a></div></section>
+<section class="sheet" aria-label="Stroke comparison">
+<div class="fields">
+<div class="switch" role="group" aria-label="Stroke"><button aria-pressed="false">Forehand</button><button aria-pressed="true">Backhand</button><button aria-pressed="false">Serve</button><button aria-pressed="false">Volley</button></div>
+<div class="jump"><a href="#skeletons">Skeletons</a><a href="./technique.html">Technique demo</a><a href="#patterns">Statistics</a><a href="#key-points">Tactics</a></div>
+</div>
+<noscript>Download the notebook above to read the analysis, or enable JavaScript to compare the strokes.</noscript>
+<section id="match-replay" aria-labelledby="replay-group">
+<div class="replay-head"><h2 id="replay-group">Match replay</h2>
+<div class="replay-options"><div id="choices" role="group" aria-label="Choose a match clip"></div><button id="tactic-switch" type="button" aria-pressed="false">Key points</button></div></div>
+<div class="replay-box">
+<div class="replay-media">
+<div class="source-picker" role="group" aria-label="Replay source">
+<button type="button" id="watch-hd" aria-pressed="true" aria-controls="broadcast">Wimbledon · HD</button>
+<button type="button" id="watch-guide" aria-pressed="false" aria-controls="guide-view">Ball guide · 144p</button>
+</div>
+<div id="broadcast">
+<div id="broadcast-screen"></div>
+<div class="broadcast-links"><span id="hd-clock"></span><a id="watch-youtube" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div>
+<p id="hd-tip">For a clearer view, choose 1080p and 0.5× speed in YouTube settings. If the player stays blank, Open on YouTube starts at this same point.</p>
+</div>
+<div id="guide-view" hidden>
+<div class="player-box">
+<div class="film-head"><strong id="cue-label">Preparation</strong><label><input type="checkbox" id="on-ball" checked>Estimated path</label></div>
+<div id="screen"><video id="film" playsinline muted preload="auto" aria-describedby="take-copy ball-note"></video>
+<svg viewBox="0 0 256 144" id="route" aria-hidden="true">
+<defs><path id="guide"/><path id="trail"/></defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<use href="#guide" stroke="#031c25" stroke-width="1.65" opacity=".65" stroke-dasharray="2.3 2.8"/>
+<use href="#guide" stroke="#f9ff98" stroke-width=".87" stroke-dasharray="2.3 2.8"/>
+<use href="#trail" stroke="#09212b" stroke-width="2.3" opacity=".86"/>
+<use href="#trail" stroke="#edff55" stroke-width="1.15"/>
+<g id="spot"><circle r="2.8" stroke="#062636" stroke-width="1.2"/><circle r="2.8" stroke="#fff" stroke-width=".65"/></g></g>
+<g id="ball"><circle r="4.75" stroke="#172114" stroke-width=".65" fill="none"/><circle r="4.1" stroke="#fcffae" stroke-width=".6" fill="#102420" fill-opacity=".7"/><circle r="2.7" fill="#ebff22"/></g>
+</svg></div>
+<div class="playtrack"><input type="range" id="playhead" min="0" max="1" step="1" value="0" aria-label="Frame in the match clip"><span id="elapsed"></span></div>
+<div class="transport">
+<button id="run-replay" type="button">Play</button><button id="restart" type="button">Restart</button>
+<button id="step-back" type="button" aria-label="Previous frame">−1 frame</button>
+<button id="step-ahead" type="button" aria-label="Next frame">+1 frame</button>
+<select id="speed" aria-label="Playback speed"><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option></select>
+</div></div>
+<p id="replay-error" hidden>Playback is unavailable in this browser. Use the MP4 link below.</p>
+<div class="film-bottom"><span id="ball-note">The yellow dot and line illustrate the likely flight. Shot and bounce times come from the match annotations. Positions are estimated by hand because the small ball disappears in the 256 × 144 footage.</span>
+<a id="take-file" download>Download 144p clip (.mp4)</a><a href="./Tennis-Match-Clips.zip" download>All 11 at 144p (.zip)</a></div></div>
+</div>
+<div class="description"><div><p id="take-identity"></p><h3 id="take-title"></h3><p id="take-copy"></p></div>
+<div><h4 id="cue-title">Shot sequence</h4><div id="chapters" role="group" aria-label="Replay moments"></div></div></div></div>
+</section>
+<section id="skeletons" class="poses" aria-label="Side-by-side skeletons">
+<div class="plate-top"><h2 id="focus-label"></h2><label><input type="checkbox" id="show-images">Show match stills</label></div>
+<div id="closeup"></div>
+<div class="plate-note"><span>Filled dots mark the wrists. Dashed bars mark uncertain joints.</span><span>Same torso scale · Rear view</span></div>
+<div class="watch" aria-live="polite"><h2 id="pose-tip"></h2><p id="pose-idea"></p></div>
+<div class="phase-strip"><div id="strip"></div></div>
+<div class="ph-key"><b class="fed">Left · Federer</b><b class="djo">Right · Djokovic</b><span id="summary-legend"></span></div>
+<details><summary>How I selected and aligned these strokes</summary>
+<p>I compared three stills from each swing against the median joint positions for that player and shot. Each set of diagrams follows one observed swing. I centered each pose at the hips and used the median torso length within that swing as the scale. Zero is the annotated shot time. Exact ball contact can fall between frames.</p>
+<p id="pool"></p>
+<p>I excluded returns and kept strokes visible at all three phases. I screened for joint confidence and overlap, then picked the eligible example closest to the median, giving extra weight to wrists and elbows. When just one stroke passed the display checks, it serves as an illustration. The pool for each chart below uses its own visibility criteria.</p>
+<p>Arms, knees and ankles can overlap in this camera view. An apparently short bar can mean the limb points toward the camera. These diagrams show 2D projections. No grip, racket path or 3D angle is inferred.</p>
+<ul id="source-poses"></ul></details>
+</section>
+<div id="patterns" class="all-head">
+<div><strong>Patterns across the match</strong>787 strokes in 307 clips · Filters apply to the charts below</div>
+<div class="mini"><label id="returnToggle"><input type="checkbox" id="exclude">Exclude returns</label>
+<select id="metric" aria-label="Measurement"><option value="wrist_span">Wrist separation</option><option value="wrist_y">Right wrist height</option><option value="ankle_span">Stance width</option></select></div>
+</div>
+<div class="case" aria-live="polite"><h2 id="finding"></h2><p id="story"></p></div>
+<div id="timing" hidden><h2>Time since the opponent’s swing</h2><p class="hint">Medians across both players, excluding serve returns. This interval includes ball flight.</p>
+<div class="group"><span>Volleys · 25 shots</span><div class="track"><div style="width:69.697%"></div></div><b>0.92 s</b></div>
+<div class="group"><span>Topspin · 517 shots</span><div class="track"><div style="width:100%"></div></div><b>1.32 s</b></div></div>
+<div class="board">
+<section class="figure">
+<h2 id="measure"></h2><p class="hint" id="meaning"></p>
+<div class="legend"><span class="fed">Roger Federer</span><span class="djo">Novak Djokovic</span></div>
+<svg id="plot" role="img" aria-label="Median projected measurements by time relative to the annotated swing"></svg>
+<div class="adjust"><span>−320 ms</span><input id="time" type="range" min="0" max="8" step="1" value="6" aria-label="Time relative to the stroke"><span>+320 ms</span></div>
+<p class="hint">Select a time on the chart or use the slider. Zero marks the annotated stroke.</p>
+</section>
+<aside aria-label="Measurement detail"><h2 id="phase"></h2>
+<p class="hint">Median in torso lengths · Middle 50% below</p>
+<div class="players" aria-live="polite">
+<div class="player"><p class="fed">Roger Federer</p><strong id="fv"></strong><p id="fn"></p></div>
+<div class="player"><p class="djo">Novak Djokovic</p><strong id="dv"></strong><p id="dn"></p></div>
+</div>
+<hr><h3>Change within a stroke</h3><p id="window" class="hint"></p>
+<div class="delta"><span>Federer</span><b id="fc"></b></div><div class="delta"><span>Djokovic</span><b id="dc"></b></div>
+</aside>
+</div>
+<div class="notes"><p><b>How to read this.</b> I divided each measurement by the player’s typical shoulder-to-hip distance in that swing. Curves use available strokes at each time. The change compares both endpoints of the same swing, then takes the median. I hide estimates based on fewer than five strokes.</p></div>
+</section>
+<section id="key-points" aria-labelledby="kp-title">
+<p class="tag">Tactics · Fifth set</p>
+<h2 id="kp-title">Three points that changed the final</h2>
+<p class="sub">Look at the near player’s position relative to the baseline. The first two replays show Federer facing similar returns on consecutive championship points.</p>
+<div class="situations">
+<article class="moment"><div>
+<p class="score">8–7 · 40–15 · Point 359</p><h3>Return through the middle</h3><p>Djokovic drove the second-serve return back through the middle. Federer tried to change direction from near the baseline and sent his inside-out forehand wide.</p><a class="watch-point" data-point="359" href="#replay-359">Watch point 359</a></div></article>
+<article class="moment"><div>
+<p class="score">8–7 · 40–30 · Point 360</p><h3>Move in behind the forehand</h3><p>Federer stepped inside the baseline and followed his forehand to the net. His approach landed short, leaving Djokovic room to pass him crosscourt.</p><a class="watch-point" data-point="360" href="#replay-360">Watch point 360</a></div></article>
+<article class="moment"><div>
+<p class="score">Tiebreak · 5–3 · Point 421</p><h3>Break the crosscourt pattern</h3><p>After a long diagonal exchange, Djokovic redirected his backhand down the line. The winner gave him three championship points at 6–3.</p><a class="watch-point" data-point="421" href="#replay-421">Watch point 421</a></div></article>
+</div>
+<p class="hint">I matched the clips to the <a href="https://www.tennisabstract.com/charting/20190714-M-Wimbledon-F-Roger_Federer-Novak_Djokovic.html">point chart</a> and <a href="https://www.tennis.com/news/articles/the-day-after-how-djokovic-and-federer-played-the-crucial-points">match analysis</a>. The HD replays use <a href="https://www.youtube.com/watch?v=TUikJi0Qhhw">Wimbledon’s full match</a>. The ball guide illustrates shot direction on the smaller research clips.</p>
+</section>
+<footer>
+<p><b>Scope.</b> Pose measurements use the 256 × 144 research clips sampled every 80 ms. Camera perspective, blur and overlapping limbs affect these 2D estimates. The analysis excludes slices and overheads. Volley timing uses all 25 identified volleys, while the pose view uses 24 after screening. Only four came from Djokovic.</p>
+<p><b>Sources.</b> <a href="https://huggingface.co/datasets/OpenSportsLab/soccernetpro-localization-tennis">OpenSportsLab</a> · <a href="https://github.com/jhong93/spot">Hong et al., ECCV 2022</a> · <a href="https://arxiv.org/abs/2303.07399">RTMPose</a> · <a href="https://github.com/JeffSackmann/tennis_MatchChartingProject">Tennis Abstract, charted by Zindaras</a></p>
+<p><a href="./hd-replays.csv" download>HD replay times (.csv)</a> · <a href="./motion.csv" download>Frame measurements (.csv)</a> · <a href="./server_checks.csv" download>Player checks (.csv)</a> · <a href="../tennis/match.html">Distance covered by point</a></p>
+</footer></main>
+<script type="application/json" id="data">__CURVES__</script>
+<script type="application/json" id="example-data">__EXAMPLES__</script>
+<script src="./poses.js"></script>
+<script src="./strokes.js"></script>
+<script src="./replays.js"></script><script src="./replay.js"></script></body></html>

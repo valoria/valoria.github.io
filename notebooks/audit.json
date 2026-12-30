@@ -1,0 +1,42 @@
+{
+  "erbb2": {
+    "union": 1084,
+    "available": {
+      "dna": 1070,
+      "call": 1070,
+      "rna": 1082,
+      "rppa": 876,
+      "ms": 77
+    },
+    "ms_qc": {
+      "pass": 77,
+      "fail": 28
+    }
+  },
+  "p53": {
+    "TCGA": {
+      "all_calls": 353,
+      "missense": 216,
+      "participants": 214,
+      "patient_positions": 216,
+      "mapped_1TUP": 212,
+      "mapped_2AC0": 212
+    },
+    "METABRIC": {
+      "all_calls": 888,
+      "missense": 510,
+      "participants": 502,
+      "patient_positions": 508,
+      "mapped_1TUP": 484,
+      "mapped_2AC0": 484
+    }
+  },
+  "pbmc": {
+    "cells": 24673,
+    "genes": 15706,
+    "donors": 8,
+    "groups": 124,
+    "counts": 38667346,
+    "nonzero": 14184532
+  }
+}

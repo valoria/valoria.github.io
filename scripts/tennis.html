@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federer vs. Djokovic · Tennis movement | Valoria (Zhimin) Zhou</title>
+<meta name="description" content="Explore the distance Roger Federer and Novak Djokovic covered on 422 points in the 2019 Wimbledon final.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../assets/mark.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("vz-theme")||"light"}catch{}</script>
+<style>
+@font-face{font-family:DM;src:url(../assets/fonts/dm-sans.woff);font-display:swap}
+@font-face{font-family:DM;src:url(../assets/fonts/dm-sans-bold.woff);font-weight:bold;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../assets/fonts/fraunces.woff);font-display:swap}
+@font-face{font-family:Mono;src:url(../assets/fonts/dm-mono.woff);font-display:swap}
+:root{--ink:#112c39;--muted:#4c6370;--green:#007568;--purple:#6849aa;--line:#d7e4e4;--bg:#f5f9f9;--paper:#fff;--wash:#ebf6f2;--grid:#e5eded;--pill:#ebf2f2;--solid:#006f65;color-scheme:light}
+:root[data-theme=dark]{--ink:#e1f3f7;--muted:#acc5cf;--green:#60dec3;--purple:#c3adff;--line:#324954;--bg:#0d1b22;--paper:#13262e;--wash:#1d3538;--grid:#263d45;--pill:#203b42;--solid:#046f64;color-scheme:dark}
+*{box-sizing:border-box}
+body{font:16px/1.5 DM,system-ui,sans-serif;color:var(--ink);background:var(--bg);margin:0;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+main,nav{width:min(1140px,91%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+nav,.brand,.row,.selects,.events,.stat,.pointHead,.num,.controls,.tools{display:flex;align-items:center;gap:12px}
+nav,.row,.pointHead,.num,.controls{justify-content:space-between}
+nav{min-height:68px}
+.brand{font-weight:bold;letter-spacing:-.035em;font-size:18px;color:var(--ink);text-decoration:none;gap:9px}
+.brand img{width:30px}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,p,h3{margin:0}
+.intro{padding:32px 0 23px;display:flex;justify-content:space-between;align-items:end;gap:24px}
+.eyebrow, .small{font:13px/1.6 Mono,monospace;text-transform:uppercase;letter-spacing:.075em;color:var(--green)}
+.eyebrow{display:flex;gap:12px;align-items:center}
+.eyebrow:before{content:"";width:30px;height:2px;background:var(--green)}
+h1{font:400 clamp(37px,4.5vw,60px)/1.2 Fraunces,Georgia,serif;letter-spacing:-.052em;margin:6px 0}
+h1 span{color:var(--green)}
+.sub{color:var(--muted);max-width:690px;text-wrap:pretty}
+button,select,.action{font:inherit;color:var(--ink);font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,select:hover,.action:hover{border-color:var(--green);color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+.tools{gap:9px;padding-bottom:3px}
+.action.primary{background:var(--solid);color:white;border-color:transparent}
+.action.primary:hover{filter:brightness(1.1)}
+.sheet,.analysis{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 15px #122e3805}
+.row{padding:17px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.selects{flex-wrap:wrap;gap:10px}
+select{appearance:none;padding:7px 32px 7px 10px;background-image:linear-gradient(45deg,transparent 49%,var(--muted) 50% 66%,transparent 67%),linear-gradient(135deg,transparent 34%,var(--muted) 35% 51%,transparent 52%);background-position:right 16px center,right 11px center;background-size:6px 6px;background-repeat:no-repeat}
+#clear{color:var(--green);border:none;text-decoration:underline;text-underline-offset:4px}
+#count{color:var(--muted);font-size:14px}
+.totals{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 24px;gap:12px}
+.stat{flex-direction:column;gap:2px;align-items:start;border-left:1px solid var(--line);padding-left:clamp(12px,2.5vw,34px)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat span{color:var(--muted);font-size:.92rem}
+.stat strong{font-size:clamp(1.25rem,2.5vw,2rem);letter-spacing:-.045em;line-height:1.3}
+.fed{color:var(--green)}.djo{color:var(--purple)}
+.key:before{content:"";background:currentColor;width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
+.djo.key:before{border-radius:2px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 330px;align-items:stretch;border-top:1px solid var(--line)}
+.figure{min-width:0;padding:22px 26px 15px}
+h2{font-size:1.26rem;letter-spacing:-.035em;line-height:1.3}
+.hint{font-size:.88rem;color:var(--muted);margin:5px 0 0}
+#plot{display:block;width:100%;height:245px;cursor:crosshair;touch-action:pan-y;overflow:visible;margin-top:9px}
+#plot text{font:12px DM,system-ui,sans-serif;fill:var(--muted)}
+.controls{gap:12px;font:12px Mono,monospace;color:var(--muted);margin:2px 0 4px}
+input[type=range]{accent-color:var(--green);flex:1;min-width:0;cursor:pointer}
+.inspect{background:var(--bg);border-left:1px solid var(--line);padding:22px 24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.pointHead button{padding:6px 9px;font-size:14px}
+.pointHead div{display:flex;gap:7px}
+#meta{font-size:14px;color:var(--muted)}
+#rally{font-size:1.56rem;letter-spacing:-.04em;line-height:1.15;font-weight:700}
+#serve{font-size:.95rem;margin-top:4px}
+.num{font-size:15px;font-weight:bold}
+.track{height:8px;background:var(--grid);border-radius:6px;overflow:hidden;margin-top:5px}
+.track div{height:100%;border-radius:5px;background:currentColor}
+#explain{font-size:14px;color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}
+.events{padding:16px 24px;gap:8px;border-top:1px solid var(--line);flex-wrap:wrap}
+.events span{font-size:14px;color:var(--muted);margin-right:6px}
+.events button{border-radius:24px;padding:6px 13px}
+.events [aria-pressed=true]{color:var(--green);border-color:var(--green);background:var(--wash)}
+#empty{padding:40px 24px;text-align:center}
+.analysis{margin-top:22px;padding:23px 25px}
+.analysis p{margin-top:6px;color:var(--muted)}
+.table-wrap{overflow:auto;margin-top:14px}
+table{border-collapse:collapse;text-align:right;font-size:15px;width:100%;white-space:nowrap}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+thead{background:var(--bg)}
+tbody tr:last-child td{border-bottom:0}
+footer{padding:24px 0 42px;color:var(--muted);font-size:14px;max-width:950px}
+footer p{margin:6px 0}
+@media(max-width:950px){.intro{display:block}.tools{margin-top:16px}.board{grid-template-columns:minmax(0,1fr) 301px}.figure,.inspect{padding:18px}.stat span{font-size:13px}.row{gap:8px}.totals{padding:16px 20px}}
+@media(max-width:760px){.board{display:block}.inspect{border-left:none;border-top:1px solid var(--line)}.totals{grid-template-columns:1fr 1fr;gap:16px}.stat:nth-child(odd){border:0;padding-left:0}.stat strong{font-size:1.4rem}.stat span{font-size:14px}.row,.events,.analysis{padding:16px}.selects{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}.selects>*{max-width:100%;min-width:0}.selects select{padding:8px 27px 8px 7px;font-size:14px;width:100%}.selects button{text-align:left}.events span{width:100%}.events button{font-size:13px}.intro{padding:24px 0 16px}#plot{height:196px}.brand{font-size:16px}.brand img{width:23px}.eyebrow{font-size:11px;letter-spacing:.04em}.eyebrow:before{width:20px}nav{min-height:58px;gap:6px}nav>a:last-child{font-size:14px}h2{font-size:1.13rem}#count{font-size:13px}.figure{padding:16px 14px}.tools{flex-wrap:wrap}.action{font-size:14px;padding:8px 11px}}
+@media(max-width:370px){.brand img{display:none}.stat strong{font-size:1.18rem}main,nav{width:94%}.selects select{font-size:14px}.stat span{font-size:13px}.brand{font-size:14px}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="../#projects"><img src="../assets/mark.svg" alt="">Valoria (Zhimin) Zhou</a><a href="../strokes/strokes.html">Compare strokes</a></nav></header>
+<main>
+<section class="intro">
+<div><p class="eyebrow">Wimbledon 2019 · Men’s singles final</p>
+<h1>Federer <span>vs.</span> Djokovic</h1>
+<p class="sub">The receiver covered more ground on 284 of 422 points. See how much each player ran, from the first serve to the final tiebreak.</p></div>
+<div class="tools"><a class="action" href="./04_Tennis_movement.ipynb" download>Download notebook</a><a class="action primary" href="./Tennis-Movement.zip" download>Project files (.zip)</a></div>
+</section>
+<section class="sheet" aria-label="Match analysis">
+<div class="row">
+<div class="selects">
+<select id="set" aria-label="Set"><option value="">All sets</option><option value="1">Set 1</option><option value="2">Set 2</option><option value="3">Set 3</option><option value="4">Set 4</option><option value="5">Set 5</option></select>
+<select id="server" aria-label="Server"><option value="">Both servers</option><option value="2">Federer serving</option><option value="1">Djokovic serving</option></select>
+<select id="shots" aria-label="Rally length"><option value="">All rallies</option><option value="0">Double faults</option><option value="1">1–4 shots</option><option value="2">5–8 shots</option><option value="3">9+ shots</option></select>
+<button id="clear">Reset filters</button></div>
+<span role="status" id="count"></span>
+</div>
+<noscript>Enable JavaScript to explore the match or download the executed notebook above.</noscript>
+<div id="empty" hidden>No points match these filters. Try a different set or reset the filters.</div>
+<div id="results" hidden>
+<div class="totals">
+<div class="stat"><span><b class="key fed">Roger Federer</b></span><strong id="F"></strong><span id="favg"></span></div>
+<div class="stat"><span><b class="key djo">Novak Djokovic</b></span><strong id="D"></strong><span id="davg"></span></div>
+<div class="stat"><span>Distance gap</span><strong id="diff"></strong><span id="farther"></span></div>
+<div class="stat"><span>Receiver ran farther</span><strong id="share"></strong><span id="nrec"></span></div>
+</div>
+<div class="board">
+<div class="figure">
+<h2>Cumulative distance gap</h2>
+<p class="hint">Federer minus Djokovic, in metres. Select a point on the line or use the slider.</p>
+<svg id="plot" role="img" aria-label="Cumulative difference in metres across selected points"></svg>
+<div class="controls"><span id="first"></span><input id="slider" type="range" min="0" step="1" aria-label="Inspect a point"><span id="last"></span></div>
+<p class="hint" id="running"></p>
+</div>
+<aside class="inspect" aria-label="Point details">
+<div class="pointHead"><h2 id="point"></h2><div><button id="prev" aria-label="Previous point">Prev</button><button id="next" aria-label="Next point">Next</button></div></div>
+<div id="meta"></div>
+<div><p id="rally"></p><p id="serve"></p></div>
+<div class="fed"><p class="num"><span class="key">Federer</span><span id="fpoint"></span></p><div class="track"><div id="fbar"></div></div></div>
+<div class="djo"><p class="num"><span class="key">Djokovic</span><span id="dpoint"></span></p><div class="track"><div id="dbar"></div></div></div>
+<p id="explain" aria-live="polite"></p>
+</aside>
+</div>
+</div>
+<div class="events"><span>Jump to a point</span>
+<button data-point="242">Longest rally</button><button data-point="359">First championship point</button><button data-point="360">Second championship point</button><button data-point="413">Final tiebreak</button><button data-point="422">Last point</button>
+</div>
+</section>
+<section class="analysis" id="breakdown"><h2>Movement by rally length</h2><p id="takeaway"></p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Per-point means and total movement shares">
+<table><thead><tr><th>Rally</th><th>Points</th><th class="fed">Federer (m/pt)</th><th class="djo">Djokovic (m/pt)</th><th>Share of points</th><th>Share of distance</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+<footer>
+<p><strong>Reading the chart.</strong> The line starts at zero and adds the difference from each selected point in match order. Above zero, Federer has covered more ground. Below zero, Djokovic has. Point numbers refer to the full match. Jump buttons clear all filters.</p>
+<p><strong>Data.</strong> Jeff Sackmann’s <a href="https://github.com/Aneeshers/tennis-sackmann-archive/tree/main/slam_pointbypoint">Grand Slam point log</a>, match 2019-wimbledon-1701. The analysis includes 15 double faults and excludes two unscored rows. These point totals differ slightly from <a href="https://tn.com.ar/deportes/polideportivo/2019/07/14/novak-djokovic-roger-federer-en-wimbledon-el-super-tie-break-y-las-cifras-de-una-final-fuera-de-lo-comun/">published summaries</a>. The log provides no player coordinates or running speeds.</p>
+<p><a href="./final-points.csv" download>Point data (.csv)</a> · <a href="./final-matches.csv" download>Player key (.csv)</a> · <a href="https://www.atptour.com/en/news/djokovic-federer-wimbledon-2019-final-match-analysis">Match report</a> · Extracts and analysis under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</footer>
+</main>
+<script id="data" type="application/json">__POINTS__</script>
+<script src="./match.js"></script>
+</body>
+</html>

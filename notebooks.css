@@ -1,0 +1,132 @@
+/* Public-data projects use the portfolio's normal filter, card and disclosure. */
+.cards .nb-study .cover::before{background-image:url(./assets/biomedical.webp);background-size:auto 311%}
+.erbb2{--study:#aa462d;--dot:#cc5b40;--pos:.8%}
+.p53{--study:#6848a7;--dot:#7b57c1;--pos:50%}
+.pbmc{--study:var(--teal);--dot:#078f83;--pos:99.2%}
+[data-theme=dark] .erbb2{--study:#ffab90;--dot:#ff997f}
+[data-theme=dark] .p53{--study:#c6b2fe;--dot:#c6b2fe}
+[data-theme=dark] .pbmc{--dot:var(--teal)}
+.nb-label,.nb-name,.nb-tools,.nb-actions,.nb-links{display:flex;align-items:center;gap:9px}
+.nb-label .icon{width:18px;color:var(--study)}
+.nb-name .icon{color:var(--teal);flex:none}
+.nb-study .method-title,.js .cards .nb-study .nb-method>.method-title{display:none}
+.cards .study .nb-method,.js .cards .nb-study details[open] .nb-method{
+ display:block;min-width:0;max-width:100%;padding:0;overflow:hidden
+}
+.nb-study .nb-method{border:1px solid var(--line);border-radius:12px;margin-bottom:18px}
+.js .cards .nb-study details[open] .nb-method{margin-bottom:0}
+.nb-study details,.nb-study .study-main{min-width:0}
+.nb-view,.nb-doc{
+ --nk:#6e379b;--nf:#145897;--ns:#126c4d;--nn:#ac431b;
+ background:var(--paper);color:var(--ink);min-width:0;text-align:left;
+}
+[data-theme=dark] :is(.nb-view,.nb-doc){--nk:#ceafff;--nf:#94c3ff;--ns:#80e4c0;--nn:#ffb197}
+.nb-tools{justify-content:space-between;padding:12px 20px;background:var(--alt);border-bottom:1px solid var(--line)}
+.nb-name{font-weight:700;font-size:1rem;letter-spacing:-.02em}
+.nb-actions{gap:8px;flex-wrap:wrap}
+.nb-actions button,.nb-actions a,.nb-end button{padding:8px 13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 .89rem/1.3 "DM Sans",sans-serif;color:var(--ink);border:1px solid var(--border);background:var(--paper);border-radius:9px;min-height:38px}
+.nb-actions button:hover,.nb-end button:hover{border-color:var(--accent);background:var(--wash)}
+.nb-actions a{background:var(--button);color:var(--button-text);border-color:var(--button)}
+.nb-actions a:hover{filter:brightness(.92)}
+.nb-actions [data-close]{padding-inline:7px;border-color:transparent;background:transparent}
+.nb-scroll{max-height:clamp(350px,65vh,870px);max-height:clamp(340px,calc(100svh - var(--bar) - 206px),900px);overflow:auto;overflow-anchor:none;scrollbar-color:var(--border) var(--alt);scrollbar-width:thin}
+.nb-scroll:focus-visible{outline-offset:-3px}
+.nb-content{max-width:1060px;padding:25px clamp(20px,3.3vw,52px) 38px;margin:auto;overflow-wrap:anywhere}
+.nb-links{font-size:.9rem;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}
+.nb-links span{font:400 .83rem var(--mono);letter-spacing:.045em;color:var(--muted);margin-right:auto}
+.nb-prose a,.nb-links a,.nb-end a,.nb-doc a{color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.nb-prose a:hover,.nb-links a:hover,.nb-end a:hover,.nb-doc a:hover{text-decoration-thickness:2px}
+.nb-heading{font:400 clamp(1.65rem,2.45vw,2.15rem)/1.2 var(--serif)!important;letter-spacing:-.035em!important;text-wrap:pretty}
+.nb-prose p,.method .nb-prose p,.nb-doc p,.nb-doc li{margin:12px 0;color:var(--text);line-height:1.64;font-size:1rem}
+.nb-prose strong{color:var(--ink)}
+.nb-prose h5{font:700 1.24rem/1.35 "DM Sans",sans-serif;letter-spacing:-.02em;margin:31px 0 6px}
+.nb-input,.nb-result{display:grid;grid-template-columns:4.7rem minmax(0,1fr);margin:18px 0 14px}
+.nb-result{margin:0 0 20px}
+.nb-count{color:var(--nf);font:.82rem/1.5 var(--mono);padding-top:13px}
+.nb-result .nb-count{color:var(--nn);padding-top:8px}
+.nb-input pre,.nb-text,.nb-doc pre{margin:0;overflow:auto;line-height:1.55;tab-size:4}
+.nb-input pre,.nb-doc pre{background:var(--alt);border-radius:9px;border:1px solid var(--line);padding:13px 16px}
+.nb-view code,.nb-view pre,.nb-doc code{font:400 .885rem/1.64 var(--mono);font-variant-ligatures:none}
+.nb-text{white-space:pre-wrap;overflow-wrap:anywhere;margin-block:6px 10px}
+.nb-input code,.nb-doc pre code{white-space:pre}
+:is(.py-kn,.py-k,.py-kc,.py-kd,.py-ow){color:var(--nk);font-weight:600}
+:is(.py-nf,.py-nc,.py-nb,.py-nn,.py-nd){color:var(--nf)}
+:is(.py-s1,.py-s2,.py-sd,.py-se,.py-sa,.py-si){color:var(--ns)}
+:is(.py-mi,.py-mf,.py-m){color:var(--nn)}
+:is(.py-c1,.py-cm){color:var(--muted);font-style:italic}
+.nb-grid{border:1px solid var(--line);border-radius:9px;overflow-x:auto;max-width:100%}
+.nb-grid table,.nb-doc table{width:100%;font-size:.89rem;border-collapse:collapse;color:var(--text);font-variant-numeric:tabular-nums}
+.nb-grid th,.nb-grid td,.nb-doc td,.nb-doc th{padding:8px 11px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right}
+.nb-grid tr:last-child td,.nb-grid tr:last-child th{border-bottom:0}
+.nb-grid tbody th,.nb-grid tr th:first-child{text-align:left}
+.nb-grid th,.nb-doc th{font-weight:600;color:var(--ink)}
+.nb-grid thead,.nb-doc thead{background:var(--wash)}
+.nb-grid tbody tr:nth-child(even){background:var(--alt)}
+.nb-grid tbody tr:hover{background:var(--wash)}
+.nb-figure{display:block;cursor:zoom-in}
+.nb-figure img{display:block;max-width:100%;width:100%;height:auto;border-radius:9px;border:1px solid var(--line)}
+.nb-hide .nb-input,.nb-hide .nb-count{display:none}
+.nb-hide .nb-result{display:block}
+.nb-end{margin-top:26px;padding-top:19px;border-top:1px solid var(--line);display:flex;align-items:center;gap:20px}
+.nb-end p{font-size:.92rem;color:var(--muted)}
+.nb-end button{flex:none}
+.nb-modal-open{overflow:hidden}
+#nb-dialog{padding:0;border:0;border-radius:16px;background:var(--paper);color:var(--ink);width:min(1200px,96vw);max-width:none;max-height:none;overflow:hidden}
+#nb-dialog::backdrop{background:#071c28a8;backdrop-filter:blur(5px)}
+#nb-dialog .nb-view{height:92vh;height:92dvh;display:flex;flex-direction:column}
+#nb-dialog .nb-scroll{flex:1;max-height:none;min-height:0}
+.nb-doc{width:min(94%,960px);margin:40px auto 90px;padding-inline:18px;overflow-wrap:anywhere}
+.nb-doc h1{font-size:2.2rem;line-height:1.25;margin:30px 0}
+.nb-doc h2{font-size:1.65rem;margin:28px 0 10px}
+.nb-doc h3{margin:20px 0 5px}
+.nb-doc td,.nb-doc th{white-space:normal;text-align:left}
+@media(max-width:925px){
+ .nb-tools{padding:11px 12px}
+ .nb-name{display:none}
+ .nb-actions{width:100%}
+ .nb-actions [data-close]{margin-left:auto}
+ .nb-study .nb-method{margin-bottom:20px}
+}
+@media(max-width:760px){
+ .js .scopes{display:grid;grid-template-columns:1fr 1fr 1.35fr;width:100%}
+ .js .scopes button{padding-inline:5px;min-height:42px;white-space:normal;font-size:.875rem}
+ .nb-content{padding:20px 16px 25px}
+ .nb-links span{width:100%}
+ .nb-links{gap:7px 14px}
+ .nb-input,.nb-result{display:block}
+ .nb-count{display:block;padding:0 0 5px}
+ .nb-input pre{padding:10px 12px}
+ .nb-view pre,.nb-view code{font-size:.85rem}
+ .nb-end{align-items:start;flex-direction:column}
+ #nb-dialog{width:100%;border-radius:0}
+ #nb-dialog .nb-view{height:100vh;height:100dvh}
+ .nb-tools{padding:9px}
+ .nb-actions{gap:5px}
+ .nb-actions :is(button,a){font-size:.85rem;padding-inline:9px;min-height:40px}
+ .nb-actions [data-close]{padding-inline:4px}
+ #nb-dialog [data-expand]{display:none}
+}
+@media(max-width:600px){
+ .cards .nb-study details{margin:0;padding:0}
+ .nb-study summary{margin-inline:var(--pad)}
+ .nb-study .nb-method{border-radius:0;border:0;border-top:1px solid var(--line);margin:0}
+ .nb-actions{flex-wrap:nowrap}
+ .nb-actions :is(button,a){padding-inline:5px;white-space:nowrap;flex:1}
+ .nb-actions [data-close]{flex:0 0 30px}
+ .nb-scroll{max-height:clamp(300px,calc(100svh - var(--bar) - 156px),800px)}
+}
+@media(max-width:395px){
+ .nb-actions{display:grid;grid-template-columns:1fr 1fr auto}
+ .nb-actions a{grid-row:2;grid-column:1/-1}
+ #nb-dialog .nb-actions{display:flex}
+ .nb-scroll{max-height:clamp(270px,calc(100svh - var(--bar) - 208px),740px)}
+}
+@media print{
+ .nb-scroll{max-height:none;overflow:visible}
+ .nb-tools,.nb-links,.nb-end{display:none}
+}
+
+.tennis{--study:#286c3f;--dot:#3b9254}
+[data-theme=dark] .tennis{--study:#9bd9a6;--dot:#93d59b}
+.cards .tennis .cover::before{background-image:url(./assets/tennis.webp);background-size:cover;background-position:62% 50%}
+.tennis .source{color:var(--study);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}

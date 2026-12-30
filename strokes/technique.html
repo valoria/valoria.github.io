@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stroke simulator · Valoria (Zhimin) Zhou</title>
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../assets/mark.svg">
+<style>
+@font-face{font-family:DM;src:url(../assets/fonts/dm-sans.woff);font-display:swap}
+@font-face{font-family:DM;src:url(../assets/fonts/dm-sans-bold.woff);font-weight:bold;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../assets/fonts/fraunces.woff);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f8f8;color:#102d3b;font:16px/1.5 DM,system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #dce6ea}
+nav,main{width:min(1080px,92%);margin:auto}
+nav,.tools,.heading,.play,.caption,.row,.tabs,.angles,.transport{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{min-height:66px}a{color:#007264;text-underline-offset:4px}a.brand{text-decoration:none;color:inherit;font-weight:bold;font-size:18px;letter-spacing:-.035em}
+main{padding:30px 0 42px}
+.eyebrow{font-size:13px;text-transform:uppercase;color:#007264;letter-spacing:.12em;font-weight:bold}
+h1,h2,p{margin:0}h1{font:400 clamp(32px,5vw,52px)/1.25 Fraunces,Georgia,serif;letter-spacing:-.045em;margin:6px 0}
+p{color:#46606e}h2{font-size:20px;letter-spacing:-.03em;line-height:1.3;margin-bottom:6px}
+.stage{border-radius:18px;background:#0b2130;margin-top:22px;overflow:hidden;box-shadow:0 7px 25px #071d2f10;border:1px solid #d5e2e7}
+.tools,.play{padding:14px 18px;background:white}.tabs,.angles,.transport{gap:7px}
+button,select{font:700 14px/1.45 DM,system-ui,sans-serif;border:1px solid #c9dbde;background:white;color:#193b4b;border-radius:8px;cursor:pointer;padding:9px 14px}
+:focus-visible{outline:3px solid #159581;outline-offset:2px}
+button:hover,select:hover{border-color:#027268}
+.tabs button{border-radius:24px}
+button[aria-pressed=true],#play{color:white;background:#006f65;border-color:#006f65}
+label{display:flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}input{accent-color:#007568;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px}
+#arena{display:grid;grid-template-columns:1fr 1fr}
+.model+ .model{border-left:1px solid #3b5061}
+.model{min-width:0}
+.model h2{font-size:17px;padding:15px 19px 0;margin:0;text-align:center}
+#name0{color:#ffbf64}#name1{color:#81d7ff}
+canvas{display:block;width:100%;aspect-ratio:1.4}
+.join #arena{grid-template-columns:1fr 1fr}.join .model{display:contents}
+.join #name0{grid-column:1;grid-row:1}.join #name1{grid-column:2;grid-row:1}
+.join #c0{grid-column:1/-1;grid-row:2;max-width:580px;margin:auto}
+.join #c1{display:none}
+.caption{color:#b6cfdc;justify-content:center;border-top:1px solid #2c4555;padding:9px;font-size:14px}
+.caption b{color:white}
+#play{min-width:92px}
+.play{align-items:center}.play input[type=range]{flex:1;min-width:100px}
+.note{padding:22px 22px 21px;background:#e1f3ee;border-radius:14px;margin-top:18px}
+.note p{color:#184337}
+details{font-size:14px;margin:15px 6px;color:#48626f;max-width:840px}summary{font-weight:bold;cursor:pointer;color:#006e61}details p{margin-top:8px}
+@media(max-width:760px){
+ .tools,.play{padding:12px}.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .angles{width:100%;justify-content:space-between}button,select{padding:8px 10px}
+ .play input[type=range]{order:-1;flex:1 0 100%;margin:6px 0}
+ .model h2{font-size:14px;padding:12px 4px 4px}canvas{aspect-ratio:.88}.join #c0{aspect-ratio:1.18}
+ .brand{width:100%}nav{padding:10px 0;gap:0;font-size:14px}main{padding-top:20px}
+ .caption{font-size:13px}#play{min-width:75px}.play{gap:6px}.note{padding:14px}
+}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="../#tennis">Valoria (Zhimin) Zhou</a><a href="./strokes.html">← Match analysis</a></nav></header>
+<main>
+<div class="eyebrow">Interactive model · Tennis</div>
+<h1>Two ways to play a stroke</h1>
+<p>Play both swings at the same speed or pause to compare the joints. These generic teaching models use hand-designed poses, independent of the match footage.</p>
+<section class="stage" id="stage" aria-label="Animated technique examples">
+<div class="tools">
+<div class="tabs" role="group" aria-label="Shot type"><button aria-pressed="false">Forehand</button><button aria-pressed="true">Backhand</button><button aria-pressed="false">Serve</button><button aria-pressed="false">Volley</button></div>
+<div class="angles">
+<label><input type="checkbox" id="overlay">Superimpose</label>
+<select aria-label="Viewpoint" id="angle"><option value="0.38">Angled view</option><option value="0">Rear view</option><option value="1.35">Side view</option></select>
+</div></div>
+<div id="arena">
+<div class="model"><h2 id="name0"></h2><canvas id="c0" role="img">First technique</canvas></div>
+<div class="model"><h2 id="name1"></h2><canvas id="c1" role="img">Second technique</canvas></div>
+</div>
+<div class="caption"><span>Stroke phase</span><b id="phase"></b></div>
+<div class="play">
+<div class="transport"><button id="play">Play</button><button id="hit">Contact</button></div>
+<input type="range" min="0" max="1000" value="600" id="progress" aria-label="Stroke progress">
+<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select>
+<label><input type="checkbox" id="loop" checked>Loop</label>
+</div>
+</section>
+<section class="note"><h2 id="cue"></h2><p id="explain"></p></section>
+<details><summary>How the models move</summary><p>I defined six 3D poses for each technique. The simulation interpolates between them and solves the elbow and knee bends using linked rigid segments. Both models reach their assumed contact point together. The yellow dot marks the intended contact on the racket. Timing and joint positions are schematic. This simulation uses no match data or player-specific trajectories.</p></details>
+</main>
+<script src="./technique.js"></script>
+</body></html>

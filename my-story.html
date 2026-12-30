@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My story | Valoria (Zhimin) Zhou</title>
+  <meta name="description" content="How I discovered a spinal tumor, chose a neurosurgeon, and recovered after a seven-hour operation.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="./assets/fonts/dm-sans.woff">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="./assets/fonts/fraunces.woff">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('vz-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <script src="./navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="identity" href="./#overview" aria-label="Valoria (Zhimin) Zhou, overview"><img src="./assets/mark.svg" width="36" height="36" alt="">Valoria (Zhimin) Zhou</a>
+      <nav id="navigation" aria-label="Portfolio">
+        <a href="./#overview">Overview</a>
+        <a href="./#projects">Projects</a>
+        <a href="./#background">Background</a>
+        <a href="./my-story.html" aria-current="page">My story</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-button theme" type="button" aria-label="Use dark theme" title="Use dark theme">
+          <svg class="icon"><use href="#moon"/></svg>
+        </button>
+        <button class="icon-button menu" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">
+          <svg class="icon"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap story">
+    <article aria-labelledby="story-title">
+      <h1 id="story-title">My <em>story</em></h1>
+      <div class="story-intro">
+        <p>In December 2023, after a motor vehicle accident, I found out by chance that I had a tumor high in my neck. It was a schwannoma at C2, right next to my spinal cord. I was terrified, and I had to decide what to do next.</p>
+        <figure>
+          <a href="./assets/cervical-mri.png" target="_blank" rel="noopener noreferrer" aria-label="Open my cervical spine MRI at its original size in a new tab">
+            <img src="./assets/cervical-mri.png" width="320" height="320" alt="Side view of my cervical spine on MRI before surgery.">
+          </a>
+          <figcaption>My cervical spine MRI before surgery</figcaption>
+        </figure>
+      </div>
+      <p class="story-emphasis">After a full day of work, I’d spend another eight hours searching for answers.</p>
+      <p>I searched the medical literature for patients whose tumors were in the same place as mine. I wanted to know which treatments they’d chosen and what their lives were like afterward. As hard as it was to read about the worst outcomes, I wanted to understand those risks, too.</p>
+      <p>I wanted a surgeon with experience removing schwannomas high in the cervical spine. That narrowed the field considerably. Even so, in just two months I managed to consult five prominent neurosurgeons across the country. I’d been considering radiation until one of them talked me out of it.</p>
+      <p>I could read about how the operation was done, compare patient data from before and after surgery, and watch videos of the procedure. Even with all that information, choosing a surgeon was a struggle in itself.</p>
+      <p>Looking back, I’m struck by how quickly it all happened. I received my MRI images in December 2023. Over the next several weeks, I finalized my treatment plan and chose my surgeon (settled on the city and hospital where I’d have the operation). I kept working full time right up to the week of surgery. By mid-February 2024, I was in the operating room.</p>
+      <p>My surgeon, <a href="https://www.houstonmethodist.org/doctor/david-baskin/" target="_blank" rel="noopener noreferrer" aria-label="Dr. David Baskin (Houston Methodist profile, opens in a new tab)">Dr. David Baskin</a>, removed the entire tumor in a seven-hour operation. My recovery began in the post-anesthesia care unit (PACU). I was doing well when my care team transferred me to the intensive care unit (ICU) for closer monitoring. At first, I couldn’t turn my head to the right. On car rides, every bump in the road sent a jolt of pain through my neck.</p>
+      <p>I recovered well physically. I went back to work, and today I play tennis regularly. The fear I’d felt while planning surgery stayed with me long after I’d returned to my daily routine.</p>
+      <p>Those long evenings before surgery are what drew me to biomedical research. I want to use my background in computing to help people facing health problems. To borrow Dr. Baskin’s words, I want to “be of service.”</p>
+      <a class="story-projects" href="./#projects">Explore my projects <span aria-hidden="true">→</span></a>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a href="./#overview" class="identity"><img src="./assets/mark.svg" width="30" height="30" alt="">Valoria (Zhimin) Zhou</a>
+      <a href="#main" class="top-link">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

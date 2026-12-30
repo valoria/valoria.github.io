@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federer vs. Djokovic · Tennis movement | Valoria (Zhimin) Zhou</title>
+<meta name="description" content="Explore the distance Roger Federer and Novak Djokovic covered on 422 points in the 2019 Wimbledon final.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../assets/mark.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("vz-theme")||"light"}catch{}</script>
+<style>
+@font-face{font-family:DM;src:url(../assets/fonts/dm-sans.woff);font-display:swap}
+@font-face{font-family:DM;src:url(../assets/fonts/dm-sans-bold.woff);font-weight:bold;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../assets/fonts/fraunces.woff);font-display:swap}
+@font-face{font-family:Mono;src:url(../assets/fonts/dm-mono.woff);font-display:swap}
+:root{--ink:#112c39;--muted:#4c6370;--green:#007568;--purple:#6849aa;--line:#d7e4e4;--bg:#f5f9f9;--paper:#fff;--wash:#ebf6f2;--grid:#e5eded;--pill:#ebf2f2;--solid:#006f65;color-scheme:light}
+:root[data-theme=dark]{--ink:#e1f3f7;--muted:#acc5cf;--green:#60dec3;--purple:#c3adff;--line:#324954;--bg:#0d1b22;--paper:#13262e;--wash:#1d3538;--grid:#263d45;--pill:#203b42;--solid:#046f64;color-scheme:dark}
+*{box-sizing:border-box}
+body{font:16px/1.5 DM,system-ui,sans-serif;color:var(--ink);background:var(--bg);margin:0;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+main,nav{width:min(1140px,91%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+nav,.brand,.row,.selects,.events,.stat,.pointHead,.num,.controls,.tools{display:flex;align-items:center;gap:12px}
+nav,.row,.pointHead,.num,.controls{justify-content:space-between}
+nav{min-height:68px}
+.brand{font-weight:bold;letter-spacing:-.035em;font-size:18px;color:var(--ink);text-decoration:none;gap:9px}
+.brand img{width:30px}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,p,h3{margin:0}
+.intro{padding:32px 0 23px;display:flex;justify-content:space-between;align-items:end;gap:24px}
+.eyebrow, .small{font:13px/1.6 Mono,monospace;text-transform:uppercase;letter-spacing:.075em;color:var(--green)}
+.eyebrow{display:flex;gap:12px;align-items:center}
+.eyebrow:before{content:"";width:30px;height:2px;background:var(--green)}
+h1{font:400 clamp(37px,4.5vw,60px)/1.2 Fraunces,Georgia,serif;letter-spacing:-.052em;margin:6px 0}
+h1 span{color:var(--green)}
+.sub{color:var(--muted);max-width:690px;text-wrap:pretty}
+button,select,.action{font:inherit;color:var(--ink);font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,select:hover,.action:hover{border-color:var(--green);color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+.tools{gap:9px;padding-bottom:3px}
+.action.primary{background:var(--solid);color:white;border-color:transparent}
+.action.primary:hover{filter:brightness(1.1)}
+.sheet,.analysis{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 15px #122e3805}
+.row{padding:17px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.selects{flex-wrap:wrap;gap:10px}
+select{appearance:none;padding:7px 32px 7px 10px;background-image:linear-gradient(45deg,transparent 49%,var(--muted) 50% 66%,transparent 67%),linear-gradient(135deg,transparent 34%,var(--muted) 35% 51%,transparent 52%);background-position:right 16px center,right 11px center;background-size:6px 6px;background-repeat:no-repeat}
+#clear{color:var(--green);border:none;text-decoration:underline;text-underline-offset:4px}
+#count{color:var(--muted);font-size:14px}
+.totals{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 24px;gap:12px}
+.stat{flex-direction:column;gap:2px;align-items:start;border-left:1px solid var(--line);padding-left:clamp(12px,2.5vw,34px)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat span{color:var(--muted);font-size:.92rem}
+.stat strong{font-size:clamp(1.25rem,2.5vw,2rem);letter-spacing:-.045em;line-height:1.3}
+.fed{color:var(--green)}.djo{color:var(--purple)}
+.key:before{content:"";background:currentColor;width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
+.djo.key:before{border-radius:2px}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 330px;align-items:stretch;border-top:1px solid var(--line)}
+.figure{min-width:0;padding:22px 26px 15px}
+h2{font-size:1.26rem;letter-spacing:-.035em;line-height:1.3}
+.hint{font-size:.88rem;color:var(--muted);margin:5px 0 0}
+#plot{display:block;width:100%;height:245px;cursor:crosshair;touch-action:pan-y;overflow:visible;margin-top:9px}
+#plot text{font:12px DM,system-ui,sans-serif;fill:var(--muted)}
+.controls{gap:12px;font:12px Mono,monospace;color:var(--muted);margin:2px 0 4px}
+input[type=range]{accent-color:var(--green);flex:1;min-width:0;cursor:pointer}
+.inspect{background:var(--bg);border-left:1px solid var(--line);padding:22px 24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.pointHead button{padding:6px 9px;font-size:14px}
+.pointHead div{display:flex;gap:7px}
+#meta{font-size:14px;color:var(--muted)}
+#rally{font-size:1.56rem;letter-spacing:-.04em;line-height:1.15;font-weight:700}
+#serve{font-size:.95rem;margin-top:4px}
+.num{font-size:15px;font-weight:bold}
+.track{height:8px;background:var(--grid);border-radius:6px;overflow:hidden;margin-top:5px}
+.track div{height:100%;border-radius:5px;background:currentColor}
+#explain{font-size:14px;color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}
+.events{padding:16px 24px;gap:8px;border-top:1px solid var(--line);flex-wrap:wrap}
+.events span{font-size:14px;color:var(--muted);margin-right:6px}
+.events button{border-radius:24px;padding:6px 13px}
+.events [aria-pressed=true]{color:var(--green);border-color:var(--green);background:var(--wash)}
+#empty{padding:40px 24px;text-align:center}
+.analysis{margin-top:22px;padding:23px 25px}
+.analysis p{margin-top:6px;color:var(--muted)}
+.table-wrap{overflow:auto;margin-top:14px}
+table{border-collapse:collapse;text-align:right;font-size:15px;width:100%;white-space:nowrap}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+thead{background:var(--bg)}
+tbody tr:last-child td{border-bottom:0}
+footer{padding:24px 0 42px;color:var(--muted);font-size:14px;max-width:950px}
+footer p{margin:6px 0}
+@media(max-width:950px){.intro{display:block}.tools{margin-top:16px}.board{grid-template-columns:minmax(0,1fr) 301px}.figure,.inspect{padding:18px}.stat span{font-size:13px}.row{gap:8px}.totals{padding:16px 20px}}
+@media(max-width:760px){.board{display:block}.inspect{border-left:none;border-top:1px solid var(--line)}.totals{grid-template-columns:1fr 1fr;gap:16px}.stat:nth-child(odd){border:0;padding-left:0}.stat strong{font-size:1.4rem}.stat span{font-size:14px}.row,.events,.analysis{padding:16px}.selects{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}.selects>*{max-width:100%;min-width:0}.selects select{padding:8px 27px 8px 7px;font-size:14px;width:100%}.selects button{text-align:left}.events span{width:100%}.events button{font-size:13px}.intro{padding:24px 0 16px}#plot{height:196px}.brand{font-size:16px}.brand img{width:23px}.eyebrow{font-size:11px;letter-spacing:.04em}.eyebrow:before{width:20px}nav{min-height:58px;gap:6px}nav>a:last-child{font-size:14px}h2{font-size:1.13rem}#count{font-size:13px}.figure{padding:16px 14px}.tools{flex-wrap:wrap}.action{font-size:14px;padding:8px 11px}}
+@media(max-width:370px){.brand img{display:none}.stat strong{font-size:1.18rem}main,nav{width:94%}.selects select{font-size:14px}.stat span{font-size:13px}.brand{font-size:14px}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="../#projects"><img src="../assets/mark.svg" alt="">Valoria (Zhimin) Zhou</a><a href="../strokes/strokes.html">Compare strokes</a></nav></header>
+<main>
+<section class="intro">
+<div><p class="eyebrow">Wimbledon 2019 · Men’s singles final</p>
+<h1>Federer <span>vs.</span> Djokovic</h1>
+<p class="sub">The receiver covered more ground on 284 of 422 points. See how much each player ran, from the first serve to the final tiebreak.</p></div>
+<div class="tools"><a class="action" href="./04_Tennis_movement.ipynb" download>Download notebook</a><a class="action primary" href="./Tennis-Movement.zip" download>Project files (.zip)</a></div>
+</section>
+<section class="sheet" aria-label="Match analysis">
+<div class="row">
+<div class="selects">
+<select id="set" aria-label="Set"><option value="">All sets</option><option value="1">Set 1</option><option value="2">Set 2</option><option value="3">Set 3</option><option value="4">Set 4</option><option value="5">Set 5</option></select>
+<select id="server" aria-label="Server"><option value="">Both servers</option><option value="2">Federer serving</option><option value="1">Djokovic serving</option></select>
+<select id="shots" aria-label="Rally length"><option value="">All rallies</option><option value="0">Double faults</option><option value="1">1–4 shots</option><option value="2">5–8 shots</option><option value="3">9+ shots</option></select>
+<button id="clear">Reset filters</button></div>
+<span role="status" id="count"></span>
+</div>
+<noscript>Enable JavaScript to explore the match or download the executed notebook above.</noscript>
+<div id="empty" hidden>No points match these filters. Try a different set or reset the filters.</div>
+<div id="results" hidden>
+<div class="totals">
+<div class="stat"><span><b class="key fed">Roger Federer</b></span><strong id="F"></strong><span id="favg"></span></div>
+<div class="stat"><span><b class="key djo">Novak Djokovic</b></span><strong id="D"></strong><span id="davg"></span></div>
+<div class="stat"><span>Distance gap</span><strong id="diff"></strong><span id="farther"></span></div>
+<div class="stat"><span>Receiver ran farther</span><strong id="share"></strong><span id="nrec"></span></div>
+</div>
+<div class="board">
+<div class="figure">
+<h2>Cumulative distance gap</h2>
+<p class="hint">Federer minus Djokovic, in metres. Select a point on the line or use the slider.</p>
+<svg id="plot" role="img" aria-label="Cumulative difference in metres across selected points"></svg>
+<div class="controls"><span id="first"></span><input id="slider" type="range" min="0" step="1" aria-label="Inspect a point"><span id="last"></span></div>
+<p class="hint" id="running"></p>
+</div>
+<aside class="inspect" aria-label="Point details">
+<div class="pointHead"><h2 id="point"></h2><div><button id="prev" aria-label="Previous point">Prev</button><button id="next" aria-label="Next point">Next</button></div></div>
+<div id="meta"></div>
+<div><p id="rally"></p><p id="serve"></p></div>
+<div class="fed"><p class="num"><span class="key">Federer</span><span id="fpoint"></span></p><div class="track"><div id="fbar"></div></div></div>
+<div class="djo"><p class="num"><span class="key">Djokovic</span><span id="dpoint"></span></p><div class="track"><div id="dbar"></div></div></div>
+<p id="explain" aria-live="polite"></p>
+</aside>
+</div>
+</div>
+<div class="events"><span>Jump to a point</span>
+<button data-point="242">Longest rally</button><button data-point="359">First championship point</button><button data-point="360">Second championship point</button><button data-point="413">Final tiebreak</button><button data-point="422">Last point</button>
+</div>
+</section>
+<section class="analysis" id="breakdown"><h2>Movement by rally length</h2><p id="takeaway"></p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Per-point means and total movement shares">
+<table><thead><tr><th>Rally</th><th>Points</th><th class="fed">Federer (m/pt)</th><th class="djo">Djokovic (m/pt)</th><th>Share of points</th><th>Share of distance</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+<footer>
+<p><strong>Reading the chart.</strong> The line starts at zero and adds the difference from each selected point in match order. Above zero, Federer has covered more ground. Below zero, Djokovic has. Point numbers refer to the full match. Jump buttons clear all filters.</p>
+<p><strong>Data.</strong> Jeff Sackmann’s <a href="https://github.com/Aneeshers/tennis-sackmann-archive/tree/main/slam_pointbypoint">Grand Slam point log</a>, match 2019-wimbledon-1701. The analysis includes 15 double faults and excludes two unscored rows. These point totals differ slightly from <a href="https://tn.com.ar/deportes/polideportivo/2019/07/14/novak-djokovic-roger-federer-en-wimbledon-el-super-tie-break-y-las-cifras-de-una-final-fuera-de-lo-comun/">published summaries</a>. The log provides no player coordinates or running speeds.</p>
+<p><a href="./final-points.csv" download>Point data (.csv)</a> · <a href="./final-matches.csv" download>Player key (.csv)</a> · <a href="https://www.atptour.com/en/news/djokovic-federer-wimbledon-2019-final-match-analysis">Match report</a> · Extracts and analysis under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+</footer>
+</main>
+<script id="data" type="application/json">[[1,1,1,2,2,1,2072,1914],[2,1,1,2,2,1,5175,4391],[3,1,1,2,1,2,6218,10716],[4,1,1,2,2,1,1953,2200],[5,1,1,2,2,3,6319,7543],[6,1,2,1,1,5,21416,16697],[7,1,2,1,1,3,9323,10681],[8,1,2,1,1,3,12268,7827],[9,1,2,1,1,3,8313,5452],[10,1,3,2,1,18,56977,53477],[11,1,3,2,2,3,9944,10001],[12,1,3,2,2,1,2225,2696],[13,1,3,2,2,1,3126,3049],[14,1,3,2,1,4,10340,14093],[15,1,3,2,2,5,14363,17886],[16,1,4,1,2,0,1371,958],[17,1,4,1,1,11,29243,35768],[18,1,4,1,1,5,19125,18276],[19,1,4,1,1,5,16998,17298],[20,1,4,1,2,6,20696,15498],[21,1,4,1,2,2,7114,7726],[22,1,4,1,1,1,3971,2119],[23,1,4,1,2,4,12367,12833],[24,1,4,1,1,1,2911,2393],[25,1,4,1,2,8,23644,23477],[26,1,4,1,2,2,10618,6169],[27,1,4,1,1,9,27739,28768],[28,1,4,1,1,3,7414,8170],[29,1,4,1,1,13,35979,34566],[30,1,5,2,1,2,3590,6086],[31,1,5,2,1,2,6432,7290],[32,1,5,2,2,1,4135,5175],[33,1,5,2,2,1,2787,3505],[34,1,5,2,2,1,3363,4510],[35,1,5,2,2,5,20310,17500],[36,1,6,1,1,7,23492,24571],[37,1,6,1,1,11,34576,35470],[38,1,6,1,2,2,6121,4285],[39,1,6,1,1,1,1388,978],[40,1,6,1,1,3,14983,11732],[41,1,7,2,2,9,30412,31615],[42,1,7,2,2,5,14044,18599],[43,1,7,2,2,7,21710,24455],[44,1,7,2,2,5,13786,9050],[45,1,8,1,1,1,2577,1388],[46,1,8,1,1,7,19123,16292],[47,1,8,1,2,4,12414,10265],[48,1,8,1,1,1,2685,2113],[49,1,8,1,1,9,37058,35529],[50,1,9,2,2,13,35940,40885],[51,1,9,2,2,3,8038,12458],[52,1,9,2,2,1,1862,2085],[53,1,9,2,1,2,6174,7519],[54,1,9,2,1,2,5672,6617],[55,1,9,2,2,1,1251,649],[56,1,10,1,2,8,23128,30887],[57,1,10,1,2,14,42547,45658],[58,1,10,1,1,1,1835,1034],[59,1,10,1,1,3,8366,9696],[60,1,10,1,1,1,3163,1850],[61,1,10,1,2,0,1656,800],[62,1,10,1,1,3,14012,9989],[63,1,10,1,1,9,23689,27877],[64,1,11,2,2,1,1292,859],[65,1,11,2,1,2,10028,8815],[66,1,11,2,1,12,38605,41258],[67,1,11,2,2,9,35773,31326],[68,1,11,2,2,3,11497,15689],[69,1,11,2,1,0,2167,2969],[70,1,11,2,2,5,16397,24610],[71,1,11,2,2,5,20619,25447],[72,1,12,1,1,1,1959,1524],[73,1,12,1,1,3,17139,15488],[74,1,12,1,1,3,7610,7600],[75,1,12,1,1,1,1531,1064],[76,1,13,2,2,1,4469,4609],[77,1,13,1,1,21,63480,72545],[78,1,13,1,1,13,44858,43065],[79,1,13,2,1,6,31426,16011],[80,1,13,2,2,1,933,459],[81,1,13,1,2,10,30449,31589],[82,1,13,1,2,6,20181,16102],[83,1,13,2,2,1,3407,3378],[84,1,13,2,1,2,3439,6036],[85,1,13,1,1,3,10375,8075],[86,1,13,1,1,7,25295,23494],[87,1,13,2,1,6,16348,18395],[88,2,1,1,1,1,1993,1353],[89,2,1,1,2,4,10009,11047],[90,2,1,1,2,8,24798,24657],[91,2,1,1,2,6,14734,16997],[92,2,1,1,2,2,7313,6319],[93,2,2,2,2,3,10237,8016],[94,2,2,2,1,0,1238,974],[95,2,2,2,2,1,1609,1699],[96,2,2,2,1,4,10994,8875],[97,2,2,2,2,5,16456,15740],[98,2,2,2,2,3,11778,12265],[99,2,3,1,2,2,6618,4122],[100,2,3,1,2,2,6891,5717],[101,2,3,1,2,4,8597,9964],[102,2,3,1,1,5,13163,10126],[103,2,3,1,2,4,9578,7453],[104,2,4,2,2,3,7067,7203],[105,2,4,2,2,7,24122,21041],[106,2,4,2,2,1,551,342],[107,2,4,2,1,4,14566,13613],[108,2,4,2,1,0,1227,910],[109,2,4,2,2,1,1491,2469],[110,2,5,1,2,4,16193,9505],[111,2,5,1,1,3,11687,6893],[112,2,5,1,1,3,10463,8898],[113,2,5,1,1,11,31545,29959],[114,2,5,1,2,2,6475,6504],[115,2,5,1,1,9,22942,22347],[116,2,6,2,2,3,9399,9503],[117,2,6,2,1,0,527,283],[118,2,6,2,1,6,19491,18422],[119,2,6,2,2,5,19651,20757],[120,2,6,2,2,3,16280,12258],[121,2,6,2,2,1,1375,878],[122,2,7,1,2,4,11170,6612],[123,2,7,1,2,4,13551,10307],[124,2,7,1,2,2,4917,3618],[125,2,7,1,2,0,1283,1131],[126,3,1,2,2,3,4794,7370],[127,3,1,2,1,4,11814,15297],[128,3,1,2,2,1,1454,1734],[129,3,1,2,2,1,3916,4084],[130,3,1,2,2,1,467,171],[131,3,2,1,1,13,43499,28859],[132,3,2,1,2,0,635,378],[133,3,2,1,1,5,17185,14905],[134,3,2,1,1,1,1173,667],[135,3,2,1,2,4,14780,14620],[136,3,2,1,1,1,1760,1447],[137,3,3,2,2,1,2098,2488],[138,3,3,2,2,3,7781,6680],[139,3,3,2,2,3,8961,5896],[140,3,3,2,2,5,13206,17912],[141,3,4,1,1,13,47579,39273],[142,3,4,1,1,9,26583,23624],[143,3,4,1,2,0,942,697],[144,3,4,1,1,21,59410,62977],[145,3,4,1,1,7,22127,26358],[146,3,5,2,2,1,2580,4761],[147,3,5,2,1,4,11820,9741],[148,3,5,2,2,1,2032,4042],[149,3,5,2,2,3,8000,4166],[150,3,5,2,2,1,3566,3734],[151,3,6,1,2,4,11786,11886],[152,3,6,1,1,9,33081,25821],[153,3,6,1,1,1,3367,2885],[154,3,6,1,1,5,11838,10823],[155,3,6,1,1,7,16611,18114],[156,3,7,2,2,5,11924,18930],[157,3,7,2,2,1,3075,3402],[158,3,7,2,2,1,2114,3492],[159,3,7,2,2,1,1273,688],[160,3,8,1,1,1,2160,1720],[161,3,8,1,1,3,11742,11202],[162,3,8,1,1,3,7797,6573],[163,3,8,1,2,2,6690,5905],[164,3,8,1,1,5,19430,12585],[165,3,9,2,1,2,3615,5064],[166,3,9,2,2,1,1591,1764],[167,3,9,2,1,6,16369,18570],[168,3,9,2,2,1,2976,4721],[169,3,9,2,2,1,6548,8769],[170,3,9,2,2,1,4170,3342],[171,3,10,1,2,2,10538,4618],[172,3,10,1,1,1,3005,2488],[173,3,10,1,2,4,17226,12014],[174,3,10,1,1,1,3346,1797],[175,3,10,1,2,16,49093,49685],[176,3,10,1,1,1,3799,3244],[177,3,10,1,1,1,2042,2157],[178,3,10,1,1,5,15915,13490],[179,3,11,2,2,3,11890,15309],[180,3,11,2,2,3,8342,9612],[181,3,11,2,2,3,6090,9810],[182,3,11,2,2,1,2575,3052],[183,3,12,1,2,26,72227,69941],[184,3,12,1,1,5,19126,10251],[185,3,12,1,1,1,4459,2651],[186,3,12,1,1,3,6343,4944],[187,3,12,1,1,5,16051,14781],[188,3,13,2,1,4,11183,17039],[189,3,13,1,1,1,7342,7699],[190,3,13,1,1,13,32761,34800],[191,3,13,2,2,1,2857,4989],[192,3,13,2,1,2,4994,6755],[193,3,13,1,1,23,84226,72247],[194,3,13,1,2,6,22149,20134],[195,3,13,2,2,3,7540,6357],[196,3,13,2,2,1,1219,853],[197,3,13,1,1,3,10872,15377],[198,3,13,1,1,5,19134,16349],[199,4,1,1,1,1,2150,1530],[200,4,1,1,1,3,7503,6389],[201,4,1,1,2,6,16424,14747],[202,4,1,1,1,1,2591,1833],[203,4,1,1,1,5,14579,14238],[204,4,2,2,1,6,14825,17974],[205,4,2,2,2,5,14073,18761],[206,4,2,2,1,6,18112,20295],[207,4,2,2,2,3,7653,8035],[208,4,2,2,2,3,9790,9587],[209,4,2,2,2,3,7464,8917],[210,4,3,1,1,1,5842,4839],[211,4,3,1,1,11,37674,31160],[212,4,3,1,1,3,8746,5350],[213,4,3,1,1,1,939,761],[214,4,4,2,2,1,1637,2277],[215,4,4,2,2,1,1224,941],[216,4,4,2,1,2,4883,5055],[217,4,4,2,2,1,6251,6213],[218,4,4,2,1,0,1604,1089],[219,4,4,2,1,8,22537,27393],[220,4,4,2,2,5,13923,16826],[221,4,4,2,2,1,4381,4146],[222,4,5,1,2,6,15880,15031],[223,4,5,1,1,7,25343,20148],[224,4,5,1,2,0,1439,1019],[225,4,5,1,2,8,29566,21141],[226,4,5,1,2,2,7303,4106],[227,4,6,2,2,1,3336,3322],[228,4,6,2,2,3,9789,9622],[229,4,6,2,2,3,11849,8903],[230,4,6,2,2,5,15113,16965],[231,4,7,1,1,1,2176,1185],[232,4,7,1,2,2,2883,2340],[233,4,7,1,1,1,880,863],[234,4,7,1,2,10,29044,22375],[235,4,7,1,2,4,16095,14639],[236,4,7,1,2,2,6764,6637],[237,4,8,2,2,1,1729,2257],[238,4,8,2,1,0,1328,2091],[239,4,8,2,2,5,12440,15009],[240,4,8,2,1,10,28838,28169],[241,4,8,2,1,4,8645,10657],[242,4,8,2,2,35,85525,104207],[243,4,8,2,1,8,22121,24593],[244,4,8,2,1,12,30717,42031],[245,4,9,1,1,1,658,1146],[246,4,9,1,1,1,1452,1499],[247,4,9,1,1,1,3589,3627],[248,4,9,1,2,6,17850,15422],[249,4,9,1,1,3,7493,5736],[250,4,10,2,2,11,32784,42614],[251,4,10,2,2,1,2213,1721],[252,4,10,2,2,1,5153,5063],[253,4,10,2,2,3,6687,4331],[254,5,1,1,1,5,18155,17125],[255,5,1,1,1,5,14978,11103],[256,5,1,1,2,2,5206,5108],[257,5,1,1,1,5,17138,14303],[258,5,1,1,1,1,1572,1352],[259,5,2,2,2,3,5539,8968],[260,5,2,2,2,1,1354,1433],[261,5,2,2,2,1,1246,462],[262,5,2,2,1,2,8206,6090],[263,5,2,2,1,4,11574,10783],[264,5,2,2,2,1,4604,5273],[265,5,3,1,2,0,389,513],[266,5,3,1,1,11,33944,29240],[267,5,3,1,1,3,10322,7958],[268,5,3,1,2,10,35271,25610],[269,5,3,1,1,1,2470,4085],[270,5,3,1,2,8,19543,20358],[271,5,3,1,1,1,1461,1327],[272,5,3,1,1,1,4747,4037],[273,5,4,2,1,2,1996,3486],[274,5,4,2,2,3,8146,5352],[275,5,4,2,1,6,21811,18968],[276,5,4,2,1,6,22761,31706],[277,5,4,2,2,1,3584,2837],[278,5,4,2,2,3,9136,9496],[279,5,4,2,1,2,7837,12261],[280,5,4,2,2,1,1395,859],[281,5,4,2,2,1,3836,4059],[282,5,4,2,2,3,6469,4730],[283,5,5,1,1,9,34912,25288],[284,5,5,1,1,1,3218,3230],[285,5,5,1,1,1,1215,1210],[286,5,5,1,2,2,3237,1962],[287,5,5,1,2,4,10204,12363],[288,5,5,1,2,4,11462,7887],[289,5,5,1,1,1,6807,5367],[290,5,5,1,1,7,19016,17483],[291,5,6,2,1,2,4640,6034],[292,5,6,2,1,2,5944,6984],[293,5,6,2,2,5,19754,27153],[294,5,6,2,1,2,5742,7062],[295,5,6,2,2,1,2204,2834],[296,5,6,2,1,6,18296,16873],[297,5,7,1,2,6,16608,17920],[298,5,7,1,1,9,23365,25638],[299,5,7,1,2,2,5591,7479],[300,5,7,1,1,5,19785,16874],[301,5,7,1,2,0,710,299],[302,5,7,1,1,9,30420,25723],[303,5,7,1,2,20,61541,58591],[304,5,7,1,2,10,30290,34253],[305,5,8,2,1,20,65609,57817],[306,5,8,2,2,5,20196,26068],[307,5,8,2,1,4,12759,15438],[308,5,8,2,2,11,34807,35029],[309,5,8,2,2,1,2406,4046],[310,5,8,2,2,1,1275,700],[311,5,9,1,2,8,26807,25487],[312,5,9,1,1,3,6763,5479],[313,5,9,1,1,1,3473,2164],[314,5,9,1,1,1,1802,1354],[315,5,9,1,2,6,27087,22870],[316,5,9,1,1,1,2428,2315],[317,5,10,2,1,6,19445,19181],[318,5,10,2,2,3,12222,13628],[319,5,10,2,2,1,1771,1136],[320,5,10,2,1,2,4290,4936],[321,5,10,2,2,5,18746,13282],[322,5,10,2,2,1,3128,2671],[323,5,11,1,1,7,30395,20375],[324,5,11,1,2,6,15834,16486],[325,5,11,1,2,0,302,362],[326,5,11,1,1,17,54628,44576],[327,5,11,1,1,1,2626,2011],[328,5,11,1,1,5,16302,20902],[329,5,12,2,2,3,7731,9651],[330,5,12,2,1,2,10326,8811],[331,5,12,2,1,6,16517,18996],[332,5,12,2,2,1,5142,3792],[333,5,12,2,2,3,9047,7451],[334,5,12,2,1,2,7079,6914],[335,5,12,2,2,5,15678,16778],[336,5,12,2,1,16,54733,51909],[337,5,12,2,2,1,2039,1211],[338,5,12,2,2,1,3534,3223],[339,5,13,1,1,5,19669,13423],[340,5,13,1,2,2,8486,4947],[341,5,13,1,1,1,3158,2415],[342,5,13,1,1,9,25951,23096],[343,5,13,1,1,1,3435,1543],[344,5,14,2,2,1,1306,1235],[345,5,14,2,2,1,1624,1019],[346,5,14,2,2,3,11790,10830],[347,5,14,2,1,4,7188,10213],[348,5,14,2,2,5,15253,16879],[349,5,15,1,1,3,10158,7764],[350,5,15,1,1,9,24388,26899],[351,5,15,1,2,10,33354,29846],[352,5,15,1,2,14,44756,40789],[353,5,15,1,2,2,9690,5641],[354,5,15,1,2,4,13743,11033],[355,5,16,2,1,2,7202,9750],[356,5,16,2,2,9,28215,31767],[357,5,16,2,2,1,1544,1010],[358,5,16,2,2,1,1956,2647],[359,5,16,2,1,2,8033,11668],[360,5,16,2,1,4,12436,10986],[361,5,16,2,1,6,18374,18253],[362,5,16,2,1,4,12465,12656],[363,5,17,1,1,13,51121,43516],[364,5,17,1,1,3,15887,36069],[365,5,17,1,1,9,31866,36947],[366,5,17,1,2,6,24947,22811],[367,5,17,1,2,12,44884,44521],[368,5,17,1,1,1,2521,2584],[369,5,18,2,1,2,8464,6208],[370,5,18,2,2,15,78479,56461],[371,5,18,2,2,3,9646,9721],[372,5,18,2,2,3,9775,9562],[373,5,18,2,2,1,6410,5083],[374,5,19,1,2,4,15835,11183],[375,5,19,1,1,1,4718,1752],[376,5,19,1,1,15,61992,42557],[377,5,19,1,1,7,23668,21179],[378,5,19,1,1,1,1580,1026],[379,5,20,2,2,1,1592,1091],[380,5,20,2,1,8,27745,38095],[381,5,20,2,2,1,2833,3729],[382,5,20,2,2,3,15879,16297],[383,5,20,2,2,1,7963,6668],[384,5,21,1,1,1,1685,1109],[385,5,21,1,2,2,6692,5031],[386,5,21,1,1,1,3608,4376],[387,5,21,1,2,2,8016,5729],[388,5,21,1,1,1,5199,3892],[389,5,21,1,1,1,2630,1972],[390,5,22,2,1,2,4669,10342],[391,5,22,2,2,9,23839,28073],[392,5,22,2,2,1,1991,2394],[393,5,22,2,2,3,10563,8229],[394,5,22,2,2,1,3216,4806],[395,5,23,1,1,3,10121,10233],[396,5,23,1,1,7,23882,19138],[397,5,23,1,1,1,3845,3090],[398,5,23,1,2,2,9449,7314],[399,5,23,1,2,4,9868,8814],[400,5,23,1,2,16,53897,48164],[401,5,23,1,2,24,71730,80222],[402,5,23,1,1,3,12561,12451],[403,5,23,1,1,1,5181,5122],[404,5,23,1,2,10,32354,36142],[405,5,23,1,2,10,42542,31599],[406,5,23,1,1,7,20959,17680],[407,5,23,1,1,9,35382,33008],[408,5,23,1,1,5,15999,16433],[409,5,24,2,2,5,18993,27456],[410,5,24,2,2,5,14895,13159],[411,5,24,2,2,3,10736,8103],[412,5,24,2,2,1,2041,1540],[413,5,25,1,1,11,35130,30365],[414,5,25,2,2,3,8065,9266],[415,5,25,2,1,2,8921,8663],[416,5,25,1,1,3,13755,11650],[417,5,25,1,1,7,29222,26654],[418,5,25,2,2,11,9744,6677],[419,5,25,2,2,1,3527,3998],[420,5,25,1,1,3,5464,4005],[421,5,25,1,1,13,39805,33210],[422,5,25,2,1,2,4347,4624]]</script>
+<script src="./match.js"></script>
+</body>
+</html>

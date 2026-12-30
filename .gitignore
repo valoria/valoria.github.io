@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.dcm
+*.pem
+.openai/
+scripts/strokes/vid/
+scripts/strokes/poses/
