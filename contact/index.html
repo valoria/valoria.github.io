@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
   <link rel="preload" as="font" type="font/woff" crossorigin href="../assets/fonts/dm-sans.woff">
   <link rel="preload" as="font" type="font/woff" crossorigin href="../assets/fonts/fraunces.woff">
-  <link rel="stylesheet" href="../styles.css?v=letter">
+  <link rel="stylesheet" href="../styles.css?v=letter-2">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -39,7 +39,7 @@
         <a href="../#projects">Projects</a>
         <a href="../#background">Background</a>
         <a href="../my-story.html">My story</a>
-        <a href="./" aria-current="page">Contact</a>
+        <a href="./index.html?v=letter-2" aria-current="page">Contact</a>
       </nav>
       <div class="tools">
         <button class="icon-button theme" type="button" aria-label="Use dark theme" title="Use dark theme">
@@ -77,7 +77,7 @@
       </svg>
       <h1 id="contact-title">Hi <em>Valoria,</em></h1>
       <label class="sr-only" for="contact-message">Message</label>
-      <textarea id="contact-message" name="message" rows="5" maxlength="4000" required aria-describedby="contact-note" placeholder="I’m writing about…"></textarea>
+      <textarea id="contact-message" name="message" rows="5" maxlength="4000" required aria-describedby="delivery-note contact-note" placeholder="I’m writing about…"></textarea>
       <p class="contact-closing">Best,</p>
       <div class="contact-pair">
         <label for="contact-name">Your name
@@ -88,10 +88,16 @@
         </label>
       </div>
       <div class="contact-submit">
-        <p id="contact-note">
-          <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
-          <span>Please don’t include sensitive information.</span>
-        </p>
+        <div class="contact-notes">
+          <p id="delivery-note">
+            <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
+            <span>Your message will be forwarded to me by email.</span>
+          </p>
+          <p id="contact-note">
+            <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+            <span>Please don’t include sensitive information.</span>
+          </p>
+        </div>
         <button type="submit" class="button primary">
           <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
           <span>Send message</span>
