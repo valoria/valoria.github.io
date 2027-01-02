@@ -16,7 +16,7 @@
   function applyTheme() {
     const dark = root.dataset.theme === 'dark';
     iconButton(theme, dark ? 'sun' : 'moon', dark ? 'Use light theme' : 'Use dark theme');
-    select('meta[name="theme-color"]').content = dark ? '#0c1b23' : '#ffffff';
+    select('meta[name="theme-color"]').content = dark ? '#192937' : '#ffffff';
   }
   applyTheme();
   theme.addEventListener('click', () => {

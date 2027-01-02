@@ -6,15 +6,15 @@
 <title>Federer vs. Djokovic · Tennis movement | Valoria (Zhimin) Zhou</title>
 <meta name="description" content="Explore the distance Roger Federer and Novak Djokovic covered on 422 points in the 2019 Wimbledon final.">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="../assets/mark.svg">
+<link rel="icon" href="../assets/mark.svg?v=sky-92c0e7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("vz-theme")||"light"}catch{}</script>
 <style>
 @font-face{font-family:DM;src:url(../assets/fonts/dm-sans.woff);font-display:swap}
 @font-face{font-family:DM;src:url(../assets/fonts/dm-sans-bold.woff);font-weight:bold;font-display:swap}
 @font-face{font-family:Fraunces;src:url(../assets/fonts/fraunces.woff);font-display:swap}
 @font-face{font-family:Mono;src:url(../assets/fonts/dm-mono.woff);font-display:swap}
-:root{--ink:#112c39;--muted:#4c6370;--green:#007568;--purple:#6849aa;--line:#d7e4e4;--bg:#f5f9f9;--paper:#fff;--wash:#ebf6f2;--grid:#e5eded;--pill:#ebf2f2;--solid:#006f65;color-scheme:light}
-:root[data-theme=dark]{--ink:#e1f3f7;--muted:#acc5cf;--green:#60dec3;--purple:#c3adff;--line:#324954;--bg:#0d1b22;--paper:#13262e;--wash:#1d3538;--grid:#263d45;--pill:#203b42;--solid:#046f64;color-scheme:dark}
+:root{--ink:#112c39;--muted:#4c6370;--brand:#366a93;--green:#007568;--purple:#6849aa;--line:#d7e4e4;--bg:#f6fafe;--paper:#fff;--wash:#eaf5fe;--grid:#e5eded;--pill:#eff7fd;--solid:#92c0e7;color-scheme:light}
+:root[data-theme=dark]{--ink:#e1f3f7;--muted:#acc5cf;--brand:#a6cff3;--green:#60dec3;--purple:#c3adff;--line:#324954;--bg:#0d1b22;--paper:#13262e;--wash:#28445b;--grid:#263d45;--pill:#294960;--solid:#a6cff3;color-scheme:dark}
 *{box-sizing:border-box}
 body{font:16px/1.5 DM,system-ui,sans-serif;color:var(--ink);background:var(--bg);margin:0;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
@@ -25,28 +25,28 @@ nav,.row,.pointHead,.num,.controls{justify-content:space-between}
 nav{min-height:68px}
 .brand{font-weight:bold;letter-spacing:-.035em;font-size:18px;color:var(--ink);text-decoration:none;gap:9px}
 .brand img{width:30px}
-a{color:var(--green);text-underline-offset:3px}
+a{color:var(--brand);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 h1,h2,p,h3{margin:0}
 .intro{padding:32px 0 23px;display:flex;justify-content:space-between;align-items:end;gap:24px}
-.eyebrow, .small{font:13px/1.6 Mono,monospace;text-transform:uppercase;letter-spacing:.075em;color:var(--green)}
+.eyebrow, .small{font:13px/1.6 Mono,monospace;text-transform:uppercase;letter-spacing:.075em;color:var(--brand)}
 .eyebrow{display:flex;gap:12px;align-items:center}
-.eyebrow:before{content:"";width:30px;height:2px;background:var(--green)}
+.eyebrow:before{content:"";width:30px;height:2px;background:var(--brand)}
 h1{font:400 clamp(37px,4.5vw,60px)/1.2 Fraunces,Georgia,serif;letter-spacing:-.052em;margin:6px 0}
-h1 span{color:var(--green)}
+h1 span{color:var(--brand)}
 .sub{color:var(--muted);max-width:690px;text-wrap:pretty}
 button,select,.action{font:inherit;color:var(--ink);font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
-button:hover,select:hover,.action:hover{border-color:var(--green);color:var(--green)}
-:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+button:hover,select:hover,.action:hover{border-color:var(--brand);color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 button:disabled{opacity:.35;cursor:default}
 .tools{gap:9px;padding-bottom:3px}
-.action.primary{background:var(--solid);color:white;border-color:transparent}
+.action.primary{background:var(--solid);color:#102b40;border-color:transparent}
 .action.primary:hover{filter:brightness(1.1)}
 .sheet,.analysis{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 15px #122e3805}
 .row{padding:17px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .selects{flex-wrap:wrap;gap:10px}
 select{appearance:none;padding:7px 32px 7px 10px;background-image:linear-gradient(45deg,transparent 49%,var(--muted) 50% 66%,transparent 67%),linear-gradient(135deg,transparent 34%,var(--muted) 35% 51%,transparent 52%);background-position:right 16px center,right 11px center;background-size:6px 6px;background-repeat:no-repeat}
-#clear{color:var(--green);border:none;text-decoration:underline;text-underline-offset:4px}
+#clear{color:var(--brand);border:none;text-decoration:underline;text-underline-offset:4px}
 #count{color:var(--muted);font-size:14px}
 .totals{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 24px;gap:12px}
 .stat{flex-direction:column;gap:2px;align-items:start;border-left:1px solid var(--line);padding-left:clamp(12px,2.5vw,34px)}
@@ -63,7 +63,7 @@ h2{font-size:1.26rem;letter-spacing:-.035em;line-height:1.3}
 #plot{display:block;width:100%;height:245px;cursor:crosshair;touch-action:pan-y;overflow:visible;margin-top:9px}
 #plot text{font:12px DM,system-ui,sans-serif;fill:var(--muted)}
 .controls{gap:12px;font:12px Mono,monospace;color:var(--muted);margin:2px 0 4px}
-input[type=range]{accent-color:var(--green);flex:1;min-width:0;cursor:pointer}
+input[type=range]{accent-color:var(--brand);flex:1;min-width:0;cursor:pointer}
 .inspect{background:var(--bg);border-left:1px solid var(--line);padding:22px 24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
 .pointHead button{padding:6px 9px;font-size:14px}
 .pointHead div{display:flex;gap:7px}
@@ -77,7 +77,7 @@ input[type=range]{accent-color:var(--green);flex:1;min-width:0;cursor:pointer}
 .events{padding:16px 24px;gap:8px;border-top:1px solid var(--line);flex-wrap:wrap}
 .events span{font-size:14px;color:var(--muted);margin-right:6px}
 .events button{border-radius:24px;padding:6px 13px}
-.events [aria-pressed=true]{color:var(--green);border-color:var(--green);background:var(--wash)}
+.events [aria-pressed=true]{color:var(--brand);border-color:var(--brand);background:var(--wash)}
 #empty{padding:40px 24px;text-align:center}
 .analysis{margin-top:22px;padding:23px 25px}
 .analysis p{margin-top:6px;color:var(--muted)}
@@ -95,7 +95,7 @@ footer p{margin:6px 0}
 </style>
 </head>
 <body>
-<header><nav><a class="brand" href="../#projects"><img src="../assets/mark.svg" alt="">Valoria (Zhimin) Zhou</a><a href="../strokes/strokes.html">Compare strokes</a></nav></header>
+<header><nav><a class="brand" href="../#projects"><img src="../assets/mark.svg?v=sky-92c0e7" alt="">Valoria (Zhimin) Zhou</a><a href="../strokes/strokes.html">Compare strokes</a></nav></header>
 <main>
 <section class="intro">
 <div><p class="eyebrow">Wimbledon 2019 · Men’s singles final</p>

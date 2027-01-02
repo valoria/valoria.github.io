@@ -33,8 +33,8 @@
     const cols = Math.round(w/(small ? 3.45 : 4.65));
     const rows = muted ? (small ? 26 : 43) : (small ? 56 : 88);
     const colors = muted ?
-      (dark ? ['#57c2ea','#708ff6','#837be0'] : ['#17a99a','#4d9ccd','#6e8ada']) :
-      (dark ? ['#4687c9','#4cc8bf','#56efcf','#5eaccd'] : ['#3f74b5','#028c9d','#009e89','#247db6']);
+      (dark ? ['#95d5f8','#90c0ee','#8eb4e1'] : ['#63b4de','#5e9ed2','#6a93ca']) :
+      (dark ? ['#90c0ee','#95d5f8','#acdff6','#8eb4e1'] : ['#6a93ca','#5e9ed2','#63b4de','#4e8dc8']);
     const ink = ctx.createLinearGradient(0,0,w,0);
     colors.forEach((color,i) => ink.addColorStop(i/(colors.length-1), color));
     ctx.fillStyle = ink;
@@ -82,7 +82,7 @@
   function draw() {
     if (!w || !h) return;
     ctx.clearRect(0,0,w,h);
-    ctx.strokeStyle = ctx.fillStyle = dark ? '#7de3e1' : '#138e95';
+    ctx.strokeStyle = ctx.fillStyle = dark ? '#a6cff3' : '#4e87b5';
     ctx.globalAlpha=dark ? .045 : .062;
     ctx.lineWidth=.65;
     ctx.beginPath();

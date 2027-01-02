@@ -2,13 +2,13 @@
 .cards .nb-study .cover::before{background-image:url(./assets/biomedical.webp);background-size:auto 311%}
 .erbb2{--study:#aa462d;--dot:#cc5b40;--pos:.8%}
 .p53{--study:#6848a7;--dot:#7b57c1;--pos:50%}
-.pbmc{--study:var(--teal);--dot:#078f83;--pos:99.2%}
+.pbmc{--study:var(--brand);--dot:var(--accent);--pos:99.2%}
 [data-theme=dark] .erbb2{--study:#ffab90;--dot:#ff997f}
 [data-theme=dark] .p53{--study:#c6b2fe;--dot:#c6b2fe}
-[data-theme=dark] .pbmc{--dot:var(--teal)}
+[data-theme=dark] .pbmc{--dot:var(--brand)}
 .nb-label,.nb-name,.nb-tools,.nb-actions,.nb-links{display:flex;align-items:center;gap:9px}
 .nb-label .icon{width:18px;color:var(--study)}
-.nb-name .icon{color:var(--teal);flex:none}
+.nb-name .icon{color:var(--brand);flex:none}
 .nb-study .method-title,.js .cards .nb-study .nb-method>.method-title{display:none}
 .cards .study .nb-method,.js .cards .nb-study details[open] .nb-method{
  display:block;min-width:0;max-width:100%;padding:0;overflow:hidden
@@ -34,7 +34,7 @@
 .nb-content{max-width:1060px;padding:25px clamp(20px,3.3vw,52px) 38px;margin:auto;overflow-wrap:anywhere}
 .nb-links{font-size:.9rem;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}
 .nb-links span{font:400 .83rem var(--mono);letter-spacing:.045em;color:var(--muted);margin-right:auto}
-.nb-prose a,.nb-links a,.nb-end a,.nb-doc a{color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.nb-prose a,.nb-links a,.nb-end a,.nb-doc a{color:var(--brand);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .nb-prose a:hover,.nb-links a:hover,.nb-end a:hover,.nb-doc a:hover{text-decoration-thickness:2px}
 .nb-heading{font:400 clamp(1.65rem,2.45vw,2.15rem)/1.2 var(--serif)!important;letter-spacing:-.035em!important;text-wrap:pretty}
 .nb-prose p,.method .nb-prose p,.nb-doc p,.nb-doc li{margin:12px 0;color:var(--text);line-height:1.64;font-size:1rem}
