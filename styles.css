@@ -655,3 +655,44 @@ html:has(.course-dialog[open]) { overflow:hidden }
 @media (max-width:635px) {
   .story-intro { grid-template-columns:1fr }
 }
+
+/* Contact */
+.contact-page { min-height:100vh; min-height:100svh; display:flex; flex-direction:column }
+.contact-page main { flex:1; display:grid; align-content:center; background:var(--alt) }
+.contact-inner { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); column-gap:10%; padding-block:clamp(52px,6vw,86px) }
+.contact-copy h1 { font-size:clamp(2.5rem,5vw,4.55rem); line-height:1.1 }
+.contact-copy p { max-width:36ch; text-wrap:pretty }
+#contact-form { display:grid; gap:20px; min-width:0 }
+.contact-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+#contact-form label { display:grid; gap:7px; font-weight:700; font-size:.97rem; min-width:0 }
+#contact-form :is(input,textarea):not([hidden]) {
+  width:100%; min-width:0; color:var(--ink); background:var(--paper); border-radius:9px;
+  border:1px solid color-mix(in srgb,var(--muted) 65%,var(--border)); padding:11px 14px;
+  font:400 1rem/1.5 "DM Sans",system-ui,sans-serif; scroll-margin-top:1.5rem
+}
+#contact-form textarea { resize:vertical; min-height:132px }
+#contact-form :is(input,textarea):focus { border-color:var(--teal); outline:3px solid color-mix(in srgb,var(--teal) 26%,transparent); outline-offset:1px }
+#contact-note { font-size:.905rem; color:var(--muted); margin-top:-10px }
+.contact-submit { display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px }
+.contact-submit .button { min-width:150px }
+.contact-submit .button:disabled { cursor:wait; opacity:.75 }
+#contact-status { flex:1 1 14rem; font-size:.96rem; color:var(--teal); font-weight:500 }
+#contact-status:empty { display:none }
+#contact-status[data-error] { color:#a23022 }
+[data-theme="dark"] #contact-status[data-error] { color:#ffb1a3 }
+@media (min-width:761px) and (max-width:930px) {
+  .bar .identity { font-size:1.05rem; gap:7px }
+  .bar .identity img { width:30px; height:30px }
+  .bar nav { gap:clamp(12px,1.75vw,16px) }
+  .bar nav a { font-size:.92rem; white-space:nowrap }
+  .bar .tools { margin-left:14px; padding-left:8px }
+}
+@media (max-width:925px) {
+  .contact-inner { grid-template-columns:1fr; row-gap:26px }
+  .contact-copy p { max-width:56ch }
+}
+@media (max-width:600px) {
+  .contact-inner { padding-block:42px 48px }
+  .contact-pair { grid-template-columns:1fr }
+  .contact-submit .button { width:100% }
+}
