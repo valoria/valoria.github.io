@@ -148,7 +148,7 @@ def card(slug,filename,field,title,question,source,short,alt):
 def appendix(name,title,body):
     (dst/f'{name}.html').write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | Valoria (Zhimin) Zhou</title>
-<link rel="stylesheet" href="../styles.css?v=sky-92c0e7"><link rel="stylesheet" href="../notebooks.css?v=sky-92c0e7"></head>
+<link rel="stylesheet" href="../styles.css?v=ink-2874ca"><link rel="stylesheet" href="../notebooks.css?v=ink-2874ca"></head>
 <body><main class="nb-doc"><a href="../#notebooks">Valoria (Zhimin) Zhou · Biomedical notebooks</a>{body}</main></body></html>""")
 
 with ZipFile(dst/archive) as z:

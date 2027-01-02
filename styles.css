@@ -10,13 +10,13 @@
   --ink: #102836;
   --text: #415767;
   --muted: #566975;
-  --brand: #366a93;
-  --button: #92c0e7;
-  --button-text: #102b40;
-  --accent: #4e87b5;
+  --brand: #215d9e;
+  --button: #2874ca;
+  --button-text: #fff;
+  --accent: var(--button);
   --paper: #fff;
-  --alt: #f6fafe;
-  --wash: #eaf5fe;
+  --alt: #f5f9fe;
+  --wash: #e8f2fc;
   --line: #dce8f1;
   --border: #c6d7e4;
   --bar: 76px;
@@ -30,9 +30,9 @@
   --ink: #eaf3ff;
   --text: #c2d1e5;
   --muted: #adc0db;
-  --brand: #a6cff3;
-  --button: #a6cff3;
-  --accent: #a6cff3;
+  --brand: #8fb9e8;
+  --button: #73aceb;
+  --button-text: #102b40;
   --paper: #192937;
   --alt: #213342;
   --wash: #28445b;
@@ -63,7 +63,7 @@ button, a, summary, .study { transition:border-color .19s, box-shadow .22s }
 .bar-inner,.identity,nav,.js .tools,.icon-button,.button,.actions,.section-top,.js .filters,.footer-inner,.source,.status { display:flex; align-items:center }
 .bar-inner { height:calc(var(--bar) - 1px) }
 .identity { font-size:1.32rem; font-weight:700; letter-spacing:-.045em; gap:11px; line-height:1.2 }
-[data-theme="dark"] .identity img { filter:brightness(1.32) saturate(.72) }
+[data-theme="dark"] .identity img { filter:brightness(1.56) saturate(.83) }
 nav { gap:clamp(22px,2.75vw,46px); margin-left:auto; height:100% }
 nav a { display:flex; align-items:center; height:100%; position:relative; font-size:.97rem; letter-spacing:-.014em; font-weight:500 }
 nav a:hover,nav a[aria-current],.top-link:hover { color:var(--brand) }
@@ -74,8 +74,8 @@ nav a[aria-current]::after { content:""; position:absolute; bottom:calc(50% - 21
 .menu { display:none }
 .icon-button:hover { background:var(--wash); color:var(--brand) }
 .icon-button .icon { width:22px; height:22px }
-.hero { position:relative; overflow:hidden; background:radial-gradient(ellipse 46% 80% at 86% 55%,#d3eafb93,transparent),linear-gradient(94deg,#fff 20%,#f8fbfe 100%) }
-[data-theme="dark"] .hero { background:radial-gradient(ellipse 45% 75% at 86% 55%,#284861,transparent) }
+.hero { position:relative; overflow:hidden; background:radial-gradient(ellipse 46% 80% at 86% 55%,#b2d1ef87,transparent),linear-gradient(94deg,#fff 20%,#f8fbfe 100%) }
+[data-theme="dark"] .hero { background:radial-gradient(ellipse 45% 75% at 86% 55%,#204d78,transparent) }
 .hero-inner { position:relative; padding-block:clamp(54px,4.5vw,72px) clamp(54px,4.7vw,76px); pointer-events:none }
 .intro-copy { width:fit-content; pointer-events:auto }
 .eyebrow,.field { color:var(--brand); font:400 .82rem/1.4 var(--mono); text-transform:uppercase; letter-spacing:.12em }
@@ -89,7 +89,7 @@ h1 em { color:var(--accent); font-weight:400; letter-spacing:-.065em }
 .button { justify-content:center; gap:10px; min-height:48px; padding:11px 21px; border:1px solid transparent; border-radius:9px; font-size:.965rem; font-weight:700; letter-spacing:-.01em }
 .button .icon { width:18px; height:18px; stroke-width:1.95 }
 .primary { background:var(--button); color:var(--button-text) }
-.primary:hover { background:color-mix(in srgb, var(--button) 88%,var(--button-text)); box-shadow:0 5px 14px #457aa626 }
+.primary:hover { background:color-mix(in srgb, var(--button) 84%,var(--ink)); box-shadow:0 5px 14px #215d9e2b }
 .secondary { background:var(--paper); border-color:var(--border) }
 .secondary:hover { border-color:var(--brand); color:var(--brand) }
 .art { position:absolute; top:0; right:0; width:min(58%,calc(50% + 120px)); height:100%; mask-image:linear-gradient(to right,transparent 10%,#000 32%) }
@@ -666,10 +666,10 @@ html:has(.course-dialog[open]) { overflow:hidden }
 /* Contact letter */
 .contact-page {
   --field-line:#879fb4;
-  --stamp:#4f94cb;
+  --stamp:var(--button);
   min-height:100vh; min-height:100svh; display:flex; flex-direction:column
 }
-[data-theme="dark"] .contact-page { --field-line:#7898b2; --stamp:var(--button) }
+[data-theme="dark"] .contact-page { --field-line:#7898b2 }
 .contact-page main {
   flex:1; display:grid; place-items:center; padding-block:clamp(38px,5.5vh,72px);
   background-color:color-mix(in srgb,var(--wash) 68%,var(--paper));
@@ -684,7 +684,7 @@ html:has(.course-dialog[open]) { overflow:hidden }
 }
 #contact-form::after {
   content:""; position:absolute; bottom:0; left:0; width:100%; height:5px; opacity:.74;
-  background:repeating-linear-gradient(125deg,var(--stamp) 0 10px,transparent 10px 18px,#aed4f5 18px 28px,transparent 28px 36px)
+  background:repeating-linear-gradient(125deg,var(--stamp) 0 10px,transparent 10px 18px,#8fb9e8 18px 28px,transparent 28px 36px)
 }
 .postage { position:absolute; right:3.6%; top:32px; width:min(28%,175px); pointer-events:none }
 #contact-title { font-size:clamp(2.7rem,4.7vw,3.65rem); line-height:1.08; letter-spacing:-.057em; margin:0 0 16px }

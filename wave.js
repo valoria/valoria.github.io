@@ -33,8 +33,8 @@
     const cols = Math.round(w/(small ? 3.45 : 4.65));
     const rows = muted ? (small ? 26 : 43) : (small ? 56 : 88);
     const colors = muted ?
-      (dark ? ['#95d5f8','#90c0ee','#8eb4e1'] : ['#63b4de','#5e9ed2','#6a93ca']) :
-      (dark ? ['#90c0ee','#95d5f8','#acdff6','#8eb4e1'] : ['#6a93ca','#5e9ed2','#63b4de','#4e8dc8']);
+      (dark ? ['#73aceb','#569ae7','#518ed0'] : ['#73aceb','#518ed0','#346eac']) :
+      (dark ? ['#3885d5','#73aceb','#98c5f0','#569ae7'] : ['#346eac','#2874ca','#215d9e','#3885d5']);
     const ink = ctx.createLinearGradient(0,0,w,0);
     colors.forEach((color,i) => ink.addColorStop(i/(colors.length-1), color));
     ctx.fillStyle = ink;
@@ -47,7 +47,7 @@
       const base = .47+.265*v +.062*cos(v*6.1+t*.42);
       const width = .148+.06*sin(4*v+t*.4);
       const edge = .22+.75*pow(sin(PI*v),.56);
-      const alpha = muted ? .30*edge : edge*(.54+.32*v);
+      const alpha = muted ? .34*edge : edge*(.66+.31*v);
       const r = (small ? .62 : .83) * (.77+.58*v) * (muted ? .75 : 1);
       const freq = 9+4*v;
       const yAt = u => {
@@ -82,7 +82,7 @@
   function draw() {
     if (!w || !h) return;
     ctx.clearRect(0,0,w,h);
-    ctx.strokeStyle = ctx.fillStyle = dark ? '#a6cff3' : '#4e87b5';
+    ctx.strokeStyle = ctx.fillStyle = dark ? '#8fb9e8' : '#346eac';
     ctx.globalAlpha=dark ? .045 : .062;
     ctx.lineWidth=.65;
     ctx.beginPath();
