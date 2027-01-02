@@ -546,10 +546,14 @@ html:not(.js) #map-intro { display:none }
   .identity img {width:27px; height:27px}
   .footer-inner { flex-wrap:wrap; gap:12px }
 }
+/* Independent web projects */
+.madlymed { --study:#a02245; --dot:#c53956 }
+[data-theme=dark] .madlymed { --study:#ffa6b4; --dot:#ff859b }
+.native-work .madlymed .cover::before { background:url("./assets/madlymed.webp") 60% 43% / cover no-repeat }
 .pawssayhi { --study:#985027; --dot:#c56c35 }
 [data-theme=dark] .pawssayhi { --study:#ffc09d; --dot:#ffad7a }
 .native-work .pawssayhi .cover::before { background-image:url("./assets/pawssayhi.webp");background-size:cover; background-position:50% 38% }
-.pawssayhi .source { color:var(--study); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px }
+.madlymed .method a, .madlymed .source, .pawssayhi .source { color:var(--study); text-decoration:underline; text-decoration-color:var(--border); text-underline-offset:3px }
 
 /* Stanford Online records of completion */
 @media (min-width:926px) {
