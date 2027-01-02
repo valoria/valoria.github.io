@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
   <link rel="preload" as="font" type="font/woff" crossorigin href="../assets/fonts/dm-sans.woff">
   <link rel="preload" as="font" type="font/woff" crossorigin href="../assets/fonts/fraunces.woff">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=letter">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -19,7 +19,7 @@
     } catch {}
   </script>
   <script src="../navigation.js" defer></script>
-  <script src="../contact.js" defer></script>
+  <script src="../contact.js?v=letter" defer></script>
 </head>
 <body class="contact-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +28,8 @@
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6.5 7.5 5.6a2.6 2.6 0 0 0 3 0L21 6.5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></symbol>
   </svg>
   <header class="bar">
     <div class="wrap bar-inner">
@@ -50,34 +52,53 @@
     </div>
   </header>
   <main id="main" aria-labelledby="contact-title">
-    <div class="wrap contact-inner">
-      <div class="contact-copy">
-        <h1 id="contact-title">Get in <em>touch</em></h1>
-        <p class="sub">Have a question about a project or an idea for a collaboration? I’d love to hear from you.</p>
-      </div>
-      <form id="contact-form" method="post" action="https://api.web3forms.com/submit" aria-labelledby="contact-title">
-        <input type="hidden" name="access_key" value="00a7458e-934c-47a1-9c16-5fa93307e559">
-        <input type="hidden" name="subject" value="New message from Valoria’s portfolio">
-        <input type="hidden" name="from_name" value="Portfolio contact form">
-        <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="contact-pair">
-          <label for="contact-name">Your name
-            <input id="contact-name" type="text" name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*" title="Enter your name.">
-          </label>
-          <label for="contact-email">Your email
-            <input id="contact-email" type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254">
-          </label>
-        </div>
-        <label for="contact-message">Message
-          <textarea id="contact-message" name="message" rows="5" maxlength="4000" required aria-describedby="contact-note"></textarea>
+    <form id="contact-form" method="post" action="https://api.web3forms.com/submit" aria-labelledby="contact-title">
+      <input type="hidden" name="access_key" value="00a7458e-934c-47a1-9c16-5fa93307e559">
+      <input type="hidden" name="subject" value="New message from Valoria’s portfolio">
+      <input type="hidden" name="from_name" value="Portfolio contact form">
+      <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+      <svg class="postage" viewBox="0 0 200 119" fill="none" aria-hidden="true">
+        <g transform="rotate(8 146 55)">
+          <rect x="113" y="11" width="71" height="85" fill="var(--stamp)"/>
+          <rect x="113" y="11" width="71" height="85" stroke="var(--paper)" stroke-width="5.2" stroke-dasharray=".1 7" stroke-linecap="round"/>
+          <rect x="119" y="17" width="59" height="73" stroke="var(--paper)" stroke-width="1.5"/>
+          <g transform="translate(125 26) scale(.98)" stroke="var(--paper)" stroke-width="2.3" stroke-linejoin="round">
+            <path d="M5 14 19 39 42 7M5 14l19 9 18-16M19 39l5-16 13 12"/>
+            <g fill="var(--paper)" stroke="none"><circle cx="5" cy="14" r="4"/><circle cx="42" cy="7" r="4.5"/><circle cx="19" cy="39" r="4.4"/><circle cx="37" cy="35" r="3"/><circle cx="24" cy="23" r="4.5"/></g>
+          </g>
+          <path d="M131 78h35m-30 4h25" stroke="var(--paper)" opacity=".7"/>
+        </g>
+        <g stroke="var(--ink)" opacity=".56" stroke-width="1.5" transform="rotate(-11,91,74)">
+          <circle cx="97" cy="81" r="29"/><circle cx="97" cy="81" r="24.5" stroke-dasharray="1 2"/>
+          <path d="M81 75h32m-32 12h32M86 81h22"/>
+          <path id="postal-line" d="M14 72q14-9 27 0t27 0m58 0q13 9 26 0t26 0"/>
+          <use href="#postal-line" transform="translate(0 6)"/><use href="#postal-line" transform="translate(0 12)"/><use href="#postal-line" transform="translate(0 18)"/>
+        </g>
+      </svg>
+      <h1 id="contact-title">Hi <em>Valoria,</em></h1>
+      <label class="sr-only" for="contact-message">Message</label>
+      <textarea id="contact-message" name="message" rows="5" maxlength="4000" required aria-describedby="contact-note" placeholder="I’m writing about…"></textarea>
+      <p class="contact-closing">Best,</p>
+      <div class="contact-pair">
+        <label for="contact-name">Your name
+          <input id="contact-name" type="text" name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*" title="Enter your name.">
         </label>
-        <p id="contact-note">Please don’t include sensitive information.</p>
-        <div class="contact-submit">
-          <button type="submit" class="button primary">Send message</button>
-          <p id="contact-status" role="status" aria-live="polite" aria-atomic="true"></p>
-        </div>
-      </form>
-    </div>
+        <label for="contact-email">Your email
+          <input id="contact-email" type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254">
+        </label>
+      </div>
+      <div class="contact-submit">
+        <p id="contact-note">
+          <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+          <span>Please don’t include sensitive information.</span>
+        </p>
+        <button type="submit" class="button primary">
+          <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
+          <span>Send message</span>
+        </button>
+      </div>
+      <p id="contact-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </form>
   </main>
   <footer>
     <div class="wrap footer-inner">

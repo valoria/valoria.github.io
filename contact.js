@@ -3,9 +3,10 @@
 (() => {
   const form = document.getElementById('contact-form');
   const button = form.querySelector('button[type="submit"]');
+  const buttonLabel = button.querySelector('span') || button;
   const feedback = document.getElementById('contact-status');
   const { name, email, message, botcheck, access_key: key } = form.elements;
-  const fields = [name, email, message];
+  const fields = [message, name, email];
 
   function status(text, error = false) {
     feedback.toggleAttribute('data-error', error);
@@ -39,7 +40,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
     button.disabled = true;
-    button.textContent = 'Sending…';
+    buttonLabel.textContent = 'Sending…';
     for (const field of fields) field.readOnly = true;
     status('');
     try {
@@ -66,7 +67,7 @@
       clearTimeout(timer);
       for (const field of fields) field.readOnly = false;
       button.disabled = false;
-      button.textContent = 'Send message';
+      buttonLabel.textContent = 'Send message';
     }
   });
 })();
