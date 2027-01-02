@@ -1,28 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Valoria (Zhimin) Zhou | Biomedical Machine Learning</title>
   <meta name="description" content="Valoria (Zhimin) Zhou’s biomedical machine learning portfolio. Read Jupyter notebooks on HER2 protein prediction, p53 structure, single-cell immunity and tennis strokes, and explore projects from Stanford’s Biomedical Data Science Graduate Certificate, PawsSayHi Austin and other independent work.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#041624">
   <meta name="referrer" content="no-referrer">
-  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg?v=ink-2874ca">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg?v=helix-2">
   <link rel="preload" as="font" type="font/woff" crossorigin href="./assets/fonts/dm-sans.woff">
   <link rel="preload" as="font" type="font/woff" crossorigin href="./assets/fonts/fraunces.woff">
-  <link rel="stylesheet" href="./styles.css?v=ink-2874ca">
-  <link rel="stylesheet" href="./notebooks.css?v=ink-2874ca">
+  <link rel="stylesheet" href="./styles.css?v=helix-2">
+  <link rel="stylesheet" href="./notebooks.css?v=helix-2">
+  <link rel="stylesheet" href="./glass.css?v=helix-2">
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (localStorage.getItem('vz-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('vz-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <script src="./navigation.js?v=ink-2874ca" defer></script>
+  <script src="./navigation.js?v=helix-2" defer></script>
   <script src="./portfolio.js" defer></script>
   <script src="./notebooks.js" defer></script>
   <script src="./coursework.js" defer></script>
-  <script src="./wave.js?v=ink-2874ca" defer></script>
+  <script src="./glass-art.js?v=helix-2" defer></script>
+  <script src="./wave.js?v=helix-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -45,18 +47,18 @@
   </svg>
   <header class="bar">
     <div class="wrap bar-inner">
-      <a class="identity" href="#overview" aria-label="Valoria (Zhimin) Zhou, overview"><img src="./assets/mark.svg?v=ink-2874ca" width="36" height="36" alt="">Valoria (Zhimin) Zhou</a>
+      <a class="identity" href="#overview" aria-label="Valoria (Zhimin) Zhou, overview"><img src="./assets/mark.svg?v=helix-2" width="36" height="36" alt="">Valoria (Zhimin) Zhou</a>
       <nav id="navigation" aria-label="Portfolio">
         <a href="#overview" aria-current="location">Overview</a>
         <a href="#projects">Projects</a>
         <a href="#skills" hidden>Skills map</a>
         <a href="#background">Background</a>
-        <a href="./my-story.html">My story</a>
-        <a href="./contact/index.html?v=ink-2874ca">Contact</a>
+        <a href="./my-story.html?v=helix-2">My story</a>
+        <a href="./contact/index.html?v=helix-2">Contact</a>
       </nav>
       <div class="tools">
-        <button class="icon-button theme" type="button" aria-label="Use dark theme" title="Use dark theme">
-          <svg class="icon"><use href="#moon"/></svg>
+        <button class="icon-button theme" type="button" aria-label="Use light theme" title="Use light theme">
+          <svg class="icon"><use href="#sun"/></svg>
         </button>
         <button class="icon-button menu" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">
           <svg class="icon"><use href="#menu"/></svg>
@@ -1663,14 +1665,14 @@ METABRIC   131 observed, 55.82 expected, upper tail 0.0143
           </details>
         </article>
         <article class="study calcium" id="calcium" data-field="calcium" data-kind="course" data-course="214" aria-labelledby="calcium-title">
-          <a class="cover" href="./calcium-binding.html" aria-label="View the calcium-binding structure comparison"><span class="status"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg>Completed coursework</span></a>
+          <a class="cover" href="./calcium-binding.html?v=helix-2" aria-label="View the calcium-binding structure comparison"><span class="status"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg>Completed coursework</span></a>
           <div class="study-main">
             <p class="field">Stanford · <button class="course-trigger" type="button" aria-controls="course-214" aria-haspopup="dialog" title="View BMDS 214 course description">BMDS 214</button></p>
-            <h3 id="calcium-title"><a href="./calcium-binding.html">Predicting calcium-binding sites</a></h3>
+            <h3 id="calcium-title"><a href="./calcium-binding.html?v=helix-2">Predicting calcium-binding sites</a></h3>
             <p class="question">I compared the calcium-binding sites that FEATURE predicted from a crystal structure with those it predicted from an ESMFold model of the same protein.</p>
             <p class="source"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>FEATURE · ESMFold · PyMOL</p>
           </div>
-          <a class="project-page" href="./calcium-binding.html">View project <span aria-hidden="true">→</span></a>
+          <a class="project-page" href="./calcium-binding.html?v=helix-2">View project <span aria-hidden="true">→</span></a>
         </article>
         <article class="study starr" id="starr" data-field="starr" data-kind="course" data-course="215" aria-labelledby="starr-title">
           <div class="cover"><span class="status"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg>Completed coursework</span></div>
@@ -1700,7 +1702,7 @@ METABRIC   131 observed, 55.82 expected, upper tail 0.0143
             <p class="field">Computer vision · Tennis</p>
             <h3 id="tennis-title">Federer vs. Djokovic in motion</h3>
             <p class="question">Watch 11 moments from Wimbledon’s 2019 final in HD. Trace the ball in slow motion and compare movement patterns across 787 strokes.</p>
-            <a class="source" href="./strokes/strokes.html"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Watch the clips and compare skeletons</a>
+            <a class="source" href="./strokes/strokes.html?v=helix-2"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Watch the clips and compare skeletons</a>
           </div>
           <details name="study-method">
             <summary><span class="nb-label"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>View notebook<span class="sr-only"> for Tennis stroke patterns</span></span><i aria-hidden="true"></i></summary>
@@ -1718,7 +1720,7 @@ METABRIC   131 observed, 55.82 expected, upper tail 0.0143
                 <div class="nb-scroll" id="tennis-content" tabindex="0" role="region" aria-label="Tennis stroke patterns notebook preview">
                   <div class="nb-content">
                     <div class="nb-links"><span>Jupyter · Python 3</span>
-                      <a href="./strokes/strokes.html" target="_blank" rel="noopener">Compare skeletons</a>
+                      <a href="./strokes/strokes.html?v=helix-2" target="_blank" rel="noopener">Compare skeletons</a>
                       <a href="./strokes/Tennis-Stroke-Patterns.zip" download>All project files (.zip)</a>
                     </div>
                     <div class="nb-prose"><h4 class="nb-heading">How do Federer and Djokovic move through a stroke?</h4>
@@ -2380,7 +2382,7 @@ Median projected torso length: 10.4 pixels
   <dialog id="nb-dialog" aria-label="Expanded Jupyter notebook"></dialog>
   <footer>
     <div class="wrap footer-inner">
-      <a href="#overview" class="identity"><img src="./assets/mark.svg?v=ink-2874ca" width="30" height="30" alt="">Valoria (Zhimin) Zhou</a>
+      <a href="#overview" class="identity"><img src="./assets/mark.svg?v=helix-2" width="30" height="30" alt="">Valoria (Zhimin) Zhou</a>
       <a href="#overview" class="top-link">Back to top</a>
     </div>
   </footer>

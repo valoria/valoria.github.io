@@ -1,23 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Predicting calcium-binding sites | Valoria (Zhimin) Zhou</title>
   <meta name="description" content="A comparison of the calcium-binding sites FEATURE predicted from the 1GGZ crystal structure and an ESMFold model. Stanford BMDS 214 coursework by Valoria Zhou.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#041624">
   <meta name="referrer" content="no-referrer">
-  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg?v=ink-2874ca">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg?v=helix-2">
   <link rel="preload" as="font" type="font/woff" crossorigin href="./assets/fonts/dm-sans.woff">
   <link rel="preload" as="font" type="font/woff" crossorigin href="./assets/fonts/fraunces.woff">
-  <link rel="stylesheet" href="./styles.css?v=ink-2874ca">
+  <link rel="stylesheet" href="./styles.css?v=helix-2">
+  <link rel="stylesheet" href="./glass.css?v=helix-2">
   <script>
     document.documentElement.classList.add('js');
     try {
-      if (localStorage.getItem('vz-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('vz-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <script src="./navigation.js?v=ink-2874ca" defer></script>
+  <script src="./navigation.js?v=helix-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,17 +30,17 @@
   </svg>
   <header class="bar">
     <div class="wrap bar-inner">
-      <a class="identity" href="./#overview" aria-label="Valoria (Zhimin) Zhou, overview"><img src="./assets/mark.svg?v=ink-2874ca" width="36" height="36" alt="">Valoria (Zhimin) Zhou</a>
+      <a class="identity" href="./?v=helix-2#overview" aria-label="Valoria (Zhimin) Zhou, overview"><img src="./assets/mark.svg?v=helix-2" width="36" height="36" alt="">Valoria (Zhimin) Zhou</a>
       <nav id="navigation" aria-label="Portfolio">
-        <a href="./#overview">Overview</a>
-        <a href="./#projects" aria-current="location">Projects</a>
-        <a href="./#background">Background</a>
-        <a href="./my-story.html">My story</a>
-        <a href="./contact/index.html?v=ink-2874ca">Contact</a>
+        <a href="./?v=helix-2#overview">Overview</a>
+        <a href="./?v=helix-2#projects" aria-current="location">Projects</a>
+        <a href="./?v=helix-2#background">Background</a>
+        <a href="./my-story.html?v=helix-2">My story</a>
+        <a href="./contact/index.html?v=helix-2">Contact</a>
       </nav>
       <div class="tools">
-        <button class="icon-button theme" type="button" aria-label="Use dark theme" title="Use dark theme">
-          <svg class="icon"><use href="#moon"/></svg>
+        <button class="icon-button theme" type="button" aria-label="Use light theme" title="Use light theme">
+          <svg class="icon"><use href="#sun"/></svg>
         </button>
         <button class="icon-button menu" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">
           <svg class="icon"><use href="#menu"/></svg>
@@ -74,7 +75,7 @@
   </main>
   <footer>
     <div class="wrap footer-inner">
-      <a href="./#overview" class="identity"><img src="./assets/mark.svg?v=ink-2874ca" width="30" height="30" alt="">Valoria (Zhimin) Zhou</a>
+      <a href="./?v=helix-2#overview" class="identity"><img src="./assets/mark.svg?v=helix-2" width="30" height="30" alt="">Valoria (Zhimin) Zhou</a>
       <a href="#main" class="top-link">Back to top</a>
     </div>
   </footer>

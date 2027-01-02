@@ -12,12 +12,12 @@
   let running = !reduced.matches, visible = false;
   let w = 0, h = 0, frame = 0, phase = .64, previous = 0;
   let lift = 0, target = 0, dark = false;
-  const {sin, cos, PI, exp, abs, pow} = Math;
+  const {sin, cos, PI, exp, pow} = Math;
   const bump = x => exp(-x*x);
   let seed = 8152;
   const random = () => ((seed = (Math.imul(seed,1664525) + 1013904223) >>> 0) / 4294967296);
-  const dust = Array.from({length:950}, () => [random(),random(),random(),random()]);
-  const motif = [[.18,.39],[.36,.14],[.53,.85],[.84,.22],[.91,.72],[.29,.81],[.69,.12]];
+  const dust = Array.from({length:396}, () => [random(),random(),random(),random()]);
+  const renderGlass = makeGlassSurface(ctx, dust);
   function resize() {
     const box = container.getBoundingClientRect();
     const dpr = Math.min(devicePixelRatio || 1,2);
@@ -33,8 +33,8 @@
     const cols = Math.round(w/(small ? 3.45 : 4.65));
     const rows = muted ? (small ? 26 : 43) : (small ? 56 : 88);
     const colors = muted ?
-      (dark ? ['#73aceb','#569ae7','#518ed0'] : ['#73aceb','#518ed0','#346eac']) :
-      (dark ? ['#3885d5','#73aceb','#98c5f0','#569ae7'] : ['#346eac','#2874ca','#215d9e','#3885d5']);
+      (dark ? ['#103e80','#0c75a3','#26a8ba'] : ['#73aceb','#518ed0','#346eac']) :
+      (dark ? ['#07539e','#0093c9','#4bffff','#1278f0'] : ['#346eac','#2874ca','#215d9e','#3885d5']);
     const ink = ctx.createLinearGradient(0,0,w,0);
     colors.forEach((color,i) => ink.addColorStop(i/(colors.length-1), color));
     ctx.fillStyle = ink;
@@ -66,14 +66,14 @@
         ctx.moveTo(x+radius,y);
         ctx.arc(x,y,radius,0,2*PI);
       }
-      ctx.globalAlpha=alpha;
+      ctx.globalAlpha=alpha*(dark ? 1 : .62);
       ctx.fill();
       if (j%3 === 0 || j===rows-1) {
         ctx.beginPath();
         for (let i=0;i<=cols;i+=2) {
           ctx.lineTo(w*i/cols,yAt(i/cols));
         }
-        ctx.globalAlpha = alpha*(muted ? .48 : .34);
+        ctx.globalAlpha = alpha*(muted ? .48 : .34)*(dark ? 1 : .62);
         ctx.lineWidth = .6;
         ctx.stroke();
       }
@@ -82,35 +82,7 @@
   function draw() {
     if (!w || !h) return;
     ctx.clearRect(0,0,w,h);
-    ctx.strokeStyle = ctx.fillStyle = dark ? '#8fb9e8' : '#346eac';
-    ctx.globalAlpha=dark ? .045 : .062;
-    ctx.lineWidth=.65;
-    ctx.beginPath();
-    const step = mobile.matches ? 34 : 49;
-    for (let x=w*.53%step; x<w; x+=step) { ctx.moveTo(x,0); ctx.lineTo(x,h); }
-    for (let y=h*.85%step; y<h; y+=step) { ctx.moveTo(0,y); ctx.lineTo(w,y); }
-    ctx.stroke();
-    ctx.globalAlpha=.43;
-    ctx.lineWidth=1.1;
-    ctx.beginPath();
-    for (const [x,y] of motif) {
-      ctx.moveTo(x*w-4.5,y*h); ctx.lineTo(x*w+4.5,y*h);
-      ctx.moveTo(x*w,y*h-4.5); ctx.lineTo(x*w,y*h+4.5);
-    }
-    ctx.stroke();
-    const count = mobile.matches ? 270 : dust.length;
-    for(let i=0;i<count;i++) {
-      const [x,y,s,p]=dust[i];
-      const k = pow(s,5);
-      const px = x*w + 6*sin(phase*.32+9*p);
-      const py = (.5+(y-.5)*(.55+.42*sin(PI*x)))*h + p*12*cos(phase*.43+8*x);
-      const radius = (.44+1.48*k)*(mobile.matches ? .68 : 1);
-      ctx.globalAlpha = (.13+.5*p)*sin(y*PI);
-      ctx.beginPath(); ctx.arc(px,py,radius,0,2*PI); ctx.fill();
-    }
-    renderSheet(phase, true);
-    renderSheet(phase, false);
-    ctx.globalAlpha=1;
+    renderGlass(w,h,phase,lift,mobile.matches,renderSheet,dark);
   }
   function tick(time) {
     if (!running || !visible || document.hidden) {frame=0;return;}
